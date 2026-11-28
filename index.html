@@ -115,6 +115,38 @@
     </script>
   </head>
   <body>
+    <!-- Netlify Forms: a hidden copy of the estimate form so Netlify knows its fields.
+         The real form (src/components/QuoteForm.tsx) posts here with JavaScript, and
+         Netlify emails each request to the business inbox (set in Netlify > Forms). -->
+    <form name="estimate" data-netlify="true" netlify-honeypot="company" hidden>
+      <input type="hidden" name="form-name" value="estimate" />
+      <input name="company" />
+      <input name="subject" />
+      <input name="priority" />
+      <input name="name" />
+      <input name="phone" />
+      <input name="email" />
+      <input name="preferred_contact" />
+      <input name="services" />
+      <input name="approx_size" />
+      <input name="terrain_tier" />
+      <input name="brush_tier" />
+      <input name="other_items" />
+      <input name="hauling_material" />
+      <input name="hauling_amount" />
+      <textarea name="description"></textarea>
+      <input name="address" />
+      <input name="town" />
+      <input name="gps" />
+      <input name="google_maps" />
+      <input name="google_earth" />
+      <input name="access_notes" />
+      <input name="how_soon" />
+      <input name="referral" />
+      <input name="photos_and_videos_page" />
+      <textarea name="photo_links"></textarea>
+      <input name="uploads_failed" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
