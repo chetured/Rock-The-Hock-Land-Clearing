@@ -378,6 +378,8 @@ export default function QuoteForm({ presetService }: { presetService?: string })
       }
     }
 
+    let formFields: Record<string, string> = {};
+    const subject = `URGENT: New estimate request from ${form.name} (${form.town}) - Rock The Hock`;
     try {
       const body: Record<string, string> = {
         services: form.services.join(', '),
@@ -402,9 +404,10 @@ export default function QuoteForm({ presetService }: { presetService?: string })
         photos_and_videos_page: filesPage,
         photo_links: mediaLinks.join('\n'),
         uploads_failed: failed ? String(failed) : '',
-        _subject: `URGENT: New estimate request from ${form.name} (${form.town}) - Rock The Hock`,
+        _subject: subject,
         priority: 'URGENT - new estimate, reply within 1 business day',
       };
+      formFields = body;
       if (form.email) body._replyto = form.email;
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
@@ -415,6 +418,23 @@ export default function QuoteForm({ presetService }: { presetService?: string })
       emailSent = true;
     } catch (err) {
       console.error('Form send failed:', err);
+    }
+
+    // Second copy through Netlify Forms, which emails the business inbox
+    // directly, so a request still arrives if Formspree stops sending mail.
+    try {
+      const netlifyBody = new URLSearchParams({ 'form-name': 'estimate', company: form.company, subject });
+      for (const [k, v] of Object.entries(formFields)) if (!k.startsWith('_')) netlifyBody.set(k, v);
+      netlifyBody.set('town', form.town);
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: netlifyBody.toString(),
+      });
+      if (!res.ok) throw new Error(`Netlify form returned ${res.status}`);
+      emailSent = true;
+    } catch (err) {
+      console.error('Netlify form send failed:', err);
     }
 
     // Server-side alerts: Notion lead row and URGENT text messages.
