@@ -16,6 +16,8 @@ const esc = (s: unknown) =>
 type MediaItem = { id: string; name: string; type: string; slot: string };
 type Submission = {
   services?: string[];
+  drivewayLength?: string;
+  drivewayProblems?: string[];
   terrainTier?: string;
   brushTier?: string;
   items?: string[];
@@ -30,6 +32,7 @@ type Submission = {
 };
 
 const SLOT_TITLES: Record<string, string> = {
+  driveway: 'Driveway: worst spots',
   terrain: 'Steepest part of the property',
   brush: 'Brush density',
   items: 'Trees and other items',
@@ -91,6 +94,8 @@ async function servePage(id: string) {
   const rows: [string, string | undefined][] = [
     ['Work', s.services?.join(', ')],
     ['Size', s.size],
+    ['Driveway length', s.drivewayLength],
+    ['Driveway problems', s.drivewayProblems?.join(', ')],
     ['Terrain', s.terrainTier],
     ['Brush density', s.brushTier],
     ['Other items', s.items?.join(', ')],

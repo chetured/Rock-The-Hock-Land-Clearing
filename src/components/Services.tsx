@@ -16,21 +16,21 @@ import {
 import { SERVICES } from '@/lib/constants';
 import { SERVICE_PAGES, pageUrl } from '@/lib/pages';
 
-const ICONS = [
-  Trees,
-  Home,
-  Scissors,
-  Fence,
-  Footprints,
-  Route,
-  Wrench,
-  FenceIcon,
-  Ruler,
-  Droplets,
-  Truck,
-  Trash2,
-  Caravan,
-];
+const ICONS: Record<string, typeof Trees> = {
+  'driveway-repair': Wrench,
+  'driveway-cut-ins-gravel': Route,
+  'gravel-dirt-delivery': Truck,
+  'grading-seed-bed-power-rake': Ruler,
+  'forestry-mulching': Trees,
+  'lot-homesite-clearing': Home,
+  'fence-property-line-clearing': Fence,
+  'overgrowth-brush-cutting': Scissors,
+  'trails-hunting-lanes-food-plots': Footprints,
+  'post-holes-fence-driving': FenceIcon,
+  'septic-tank-installation': Droplets,
+  'debris-haul-off': Trash2,
+  'equipment-hauling': Caravan,
+};
 
 export default function Services() {
   return (
@@ -40,19 +40,22 @@ export default function Services() {
           <span className="eyebrow">What we do</span>
           <h2 className="text-3xl sm:text-4xl">Services</h2>
           <p className="mx-auto mt-3 max-w-xl text-charcoal/75">
-            A track loader, a dump truck and a trailer. Pick what you need and we’ll quote it free.
+            Driveway repair first, then land clearing, forestry mulching and fence lines. Pick what you need and we’ll quote it free.
           </p>
         </div>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((s, i) => {
-            const Icon = ICONS[i] ?? Trees;
+            const Icon = ICONS[s.id] ?? Trees;
             const page = SERVICE_PAGES.find((p) => p.presetService === s.label);
             return (
               <article
                 key={s.id}
-                className="flex flex-col rounded-xl border-2 border-forest/10 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+                className={`flex flex-col rounded-xl border-2 bg-white p-6 shadow-sm transition-shadow hover:shadow-md ${
+                  i < 2 ? 'border-orange/60 sm:col-span-2' : 'border-forest/10'
+                }`}
               >
+                {i < 2 && <span className="eyebrow mb-1 !text-xs">Our specialty</span>}
                 <Icon className="h-9 w-9 text-forest" />
                 <h3 className="mt-4 text-lg normal-case">{s.label}</h3>
                 <p className="mt-2 flex-1 text-sm text-charcoal/70">{s.blurb}</p>

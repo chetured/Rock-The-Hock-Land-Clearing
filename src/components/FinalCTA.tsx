@@ -6,7 +6,7 @@ export default function FinalCTA() {
   return (
     <section className="bg-orange px-4 py-16 text-center text-white sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-3xl">
-        <h2 className="text-3xl text-white sm:text-5xl">Ready to get your land back?</h2>
+        <h2 className="text-3xl text-white sm:text-5xl">Ready for a driveway that stays fixed?</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-white/90">
           Free on-site estimates across Hocking County and southeast Ohio. We call you back
           within one business day.

@@ -10,13 +10,13 @@ export const TOWN_PAGES: LandingPage[] = [
     slug: 'logan-oh',
     navLabel: 'Logan, OH',
     areaName: 'Logan, Ohio',
-    service: 'Land Clearing',
+    service: 'Driveway Repair & Land Clearing',
     area: 'Logan, OH',
     description:
-      'Land clearing and forestry mulching in Logan, OH from a local, owner-run crew based right here. Brush, lots, driveways, septic. Free estimates: (614) 379-2170.',
+      'Gravel driveway repair, land clearing and forestry mulching in Logan, OH from a local, owner-run crew based right here. Brush, lots, septic. (614) 379-2170.',
     intro:
       'Logan is home base. Our track loader, mulcher, dump truck and trailer are kept here, so jobs in and around town cost less to reach and are easier to fit into the schedule. Call or text and you talk to the owner who runs the machine.',
-    presetService: 'Forestry mulching',
+    presetService: 'Gravel driveway repair and refresh',
     sections: [
       {
         heading: 'Work we do around Logan',
@@ -70,13 +70,13 @@ export const TOWN_PAGES: LandingPage[] = [
     slug: 'hocking-hills',
     navLabel: 'Hocking Hills',
     areaName: 'Hocking Hills, Ohio',
-    service: 'Land Clearing',
+    service: 'Driveway Repair & Land Clearing',
     area: 'Hocking Hills, OH',
     description:
-      'Land clearing for cabin lots, views, trails and driveways in the Hocking Hills, OH. Forestry mulching on steep, wooded ground. Free estimate: (614) 379-2170.',
+      'Gravel driveway repair, land clearing for cabin lots, views and trails in the Hocking Hills, OH. Forestry mulching on steep, wooded ground. (614) 379-2170.',
     intro:
       'A lot of land in the Hocking Hills is bought for a cabin, a getaway or a rental. Before any of that happens the lot has to be opened up, and it usually sits on a steep, wooded hillside with one narrow way in. That is the kind of ground our equipment is set up for.',
-    presetService: 'Lot and homesite clearing',
+    presetService: 'Gravel driveway repair and refresh',
     sections: [
       {
         heading: 'Cabin and rental property work',
@@ -128,13 +128,13 @@ export const TOWN_PAGES: LandingPage[] = [
     slug: 'rockbridge-oh',
     navLabel: 'Rockbridge, OH',
     areaName: 'Rockbridge, Ohio',
-    service: 'Land Clearing',
+    service: 'Driveway Repair & Land Clearing',
     area: 'Rockbridge, OH',
     description:
-      'Land clearing, forestry mulching and driveway work in Rockbridge, OH along US-33 and the Hocking River. Local crew from Logan. Free estimate: (614) 379-2170.',
+      'Gravel driveway repair, land clearing, forestry mulching in Rockbridge, OH along US-33 and the Hocking River. Local crew from Logan. (614) 379-2170.',
     intro:
       'Rockbridge sits along US-33 and the Hocking River between Logan and Lancaster, a few minutes up the road from our yard. The land here mixes river bottoms, steep wooded side hollows and ridge-top lots, often on the same property.',
-    presetService: 'Forestry mulching',
+    presetService: 'Gravel driveway repair and refresh',
     sections: [
       {
         heading: 'Bottoms, hollows and ridges',
@@ -173,13 +173,13 @@ export const TOWN_PAGES: LandingPage[] = [
     slug: 'laurelville-oh',
     navLabel: 'Laurelville, OH',
     areaName: 'Laurelville, Ohio',
-    service: 'Land Clearing',
+    service: 'Driveway Repair & Land Clearing',
     area: 'Laurelville, OH',
     description:
-      'Land clearing, brush clearing and forestry mulching in Laurelville, OH on the west side of the Hocking Hills. Farms, cabin lots and fence lines. (614) 379-2170.',
+      'Gravel driveway repair, land clearing, brush clearing and forestry mulching in Laurelville, OH. Farms, cabin lots and fence lines. (614) 379-2170.',
     intro:
       'Laurelville is a small village on the west side of Hocking County, where the Hocking Hills start to give way to the farm country of Pickaway and Ross counties. That mix shows up in the work: cabin lots in the hills on one side, fence lines and pasture on the other.',
-    presetService: 'Overgrowth and brush cutting',
+    presetService: 'Gravel driveway repair and refresh',
     sections: [
       {
         heading: 'Where hills meet farm ground',
@@ -215,13 +215,13 @@ export const TOWN_PAGES: LandingPage[] = [
     slug: 'sugar-grove-oh',
     navLabel: 'Sugar Grove, OH',
     areaName: 'Sugar Grove, Ohio',
-    service: 'Land Clearing',
+    service: 'Driveway Repair & Land Clearing',
     area: 'Sugar Grove, OH',
     description:
-      'Land clearing, brush clearing and forestry mulching in Sugar Grove, OH and southern Fairfield County. Acreage, fence lines, driveways. (614) 379-2170.',
+      'Gravel driveway repair, land clearing, brush clearing and forestry mulching in Sugar Grove, OH and southern Fairfield County. Acreage, fence lines. (614) 379-2170.',
     intro:
       'Sugar Grove is a small village in southern Fairfield County, just over the Hocking County line on US-33. It is where the flatter farm country around Lancaster starts climbing into the hills, and a lot of people out here own a few wooded acres behind the house.',
-    presetService: 'Forestry mulching',
+    presetService: 'Gravel driveway repair and refresh',
     sections: [
       {
         heading: 'Acreage behind the house',
@@ -256,13 +256,13 @@ export const TOWN_PAGES: LandingPage[] = [
     slug: 'nelsonville-oh',
     navLabel: 'Nelsonville, OH',
     areaName: 'Nelsonville, Ohio',
-    service: 'Land Clearing',
+    service: 'Driveway Repair & Land Clearing',
     area: 'Nelsonville, OH',
     description:
-      'Land clearing, forestry mulching and brush clearing in Nelsonville, OH, Buchtel and the Athens-Hocking line next to the Wayne National Forest. (614) 379-2170.',
+      'Gravel driveway repair, land clearing, forestry mulching and brush clearing in Nelsonville, OH and Buchtel near the Wayne National Forest. (614) 379-2170.',
     intro:
       'Nelsonville sits on the Hocking-Athens county line, about 20 minutes down US-33 from our yard in Logan. We clear lots, fields and fence lines in town and out toward Buchtel, Haydenville and Murray City.',
-    presetService: 'Overgrowth and brush cutting',
+    presetService: 'Gravel driveway repair and refresh',
     sections: [
       {
         heading: 'Old mine and farm ground grown back in',
@@ -302,13 +302,13 @@ export const TOWN_PAGES: LandingPage[] = [
     slug: 'lancaster-oh',
     navLabel: 'Lancaster, OH',
     areaName: 'Lancaster, Ohio',
-    service: 'Land Clearing',
+    service: 'Driveway Repair & Land Clearing',
     area: 'Lancaster, OH',
     description:
-      'Forestry mulching, brush clearing, fence line clearing and gravel driveways in Lancaster and Fairfield County, OH. Free estimate: (614) 379-2170.',
+      'Gravel driveway repair, forestry mulching, brush clearing, fence line clearing in Lancaster and Fairfield County, OH. Free estimate: (614) 379-2170.',
     intro:
       'Lancaster is a short run up US-33 from Logan. Fairfield County mixes farm ground, newer homes on acreage and wooded hills toward the south end of the county, and we do clearing work across all of it.',
-    presetService: 'Forestry mulching',
+    presetService: 'Gravel driveway repair and refresh',
     sections: [
       {
         heading: 'Typical Fairfield County jobs',
@@ -348,13 +348,13 @@ export const TOWN_PAGES: LandingPage[] = [
     slug: 'athens-oh',
     navLabel: 'Athens, OH',
     areaName: 'Athens, Ohio',
-    service: 'Land Clearing',
+    service: 'Driveway Repair & Land Clearing',
     area: 'Athens, OH',
     description:
-      'Land clearing, forestry mulching and brush removal in Athens and Athens County, OH on steep, wooded ground. Free estimate: (614) 379-2170.',
+      'Gravel driveway repair, land clearing, forestry mulching and brush removal in Athens and Athens County, OH on steep, wooded ground. (614) 379-2170.',
     intro:
       'We bring the track loader and mulcher down US-33 to Athens, The Plains, Albany and the rest of Athens County. Hillside homesites, small farms, overgrown fields and wooded acreage make up most of the work down here.',
-    presetService: 'Forestry mulching',
+    presetService: 'Gravel driveway repair and refresh',
     sections: [
       {
         heading: 'Hillside lots and small farms',
@@ -389,10 +389,10 @@ export const TOWN_PAGES: LandingPage[] = [
     slug: 'mcarthur-oh',
     navLabel: 'McArthur & Vinton County',
     areaName: 'Vinton County, Ohio',
-    service: 'Land Clearing',
+    service: 'Driveway Repair & Land Clearing',
     area: 'McArthur, OH',
     description:
-      'Forestry mulching, food plots, hunting lanes and land clearing in McArthur and Vinton County, OH. Free estimate: (614) 379-2170.',
+      'Gravel driveway repair, forestry mulching, food plots, hunting lanes and land clearing in McArthur and Vinton County, OH. Free estimate: (614) 379-2170.',
     intro:
       'Vinton County is the most wooded county in Ohio, and a lot of the land changing hands there is recreational and hunting ground. We clear access, plots and lanes from McArthur out to Hamden, Zaleski and Wilkesville.',
     presetService: 'Trails, hunting lanes and food plot prep',

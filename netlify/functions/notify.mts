@@ -27,6 +27,8 @@ type Lead = {
   preferredContact?: string;
   services?: string[];
   size?: string;
+  drivewayLength?: string;
+  drivewayProblems?: string[];
   terrainTier?: string;
   brushTier?: string;
   items?: string[];
@@ -59,6 +61,8 @@ function clean(raw: Record<string, unknown>): Lead {
     preferredContact: str(raw.preferredContact, 20),
     services: list(raw.services),
     size: str(raw.size, 60),
+    drivewayLength: str(raw.drivewayLength, 60),
+    drivewayProblems: list(raw.drivewayProblems),
     terrainTier: str(raw.terrainTier, 80),
     brushTier: str(raw.brushTier, 80),
     items: list(raw.items),
@@ -103,6 +107,8 @@ async function addToNotion(lead: Lead, received: Date): Promise<string> {
   const message = [
     lead.services?.join(', '),
     lead.size && `Size: ${lead.size}`,
+    lead.drivewayLength && `Driveway: ${lead.drivewayLength}`,
+    lead.drivewayProblems?.length ? `Driveway problems: ${lead.drivewayProblems.join(', ')}` : '',
     lead.terrainTier && `Terrain ${lead.terrainTier}`,
     lead.brushTier && `Brush ${lead.brushTier}`,
     lead.items?.length ? `Other items: ${lead.items.join(', ')}` : '',
@@ -168,7 +174,7 @@ async function sendTexts(lead: Lead): Promise<string> {
   const body = [
     'URGENT - new RTH estimate',
     `${lead.name || 'Someone'} ${lead.phone || ''}`.trim(),
-    [lead.town, lead.size].filter(Boolean).join(', '),
+    [lead.town, lead.size, lead.drivewayLength && `driveway ${lead.drivewayLength}`].filter(Boolean).join(', '),
     lead.services?.join(', ').slice(0, 160),
     tiers,
     lead.howSoon && `How soon: ${lead.howSoon}`,

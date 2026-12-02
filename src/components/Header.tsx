@@ -4,10 +4,10 @@ import { BUSINESS } from '@/lib/constants';
 import { trackEvent } from '@/lib/analytics';
 
 const NAV = [
+  { label: 'Driveway repair', href: '/driveway-repair/' },
   { label: 'Services', href: '/#services' },
-  { label: 'Hauling', href: '/#hauling' },
   { label: 'Equipment', href: '/#equipment' },
-  { label: 'How it works', href: '/#how-it-works' },
+  { label: 'Our work', href: '/#gallery' },
   { label: 'Service area', href: '/#service-area' },
 ];
 
@@ -39,7 +39,7 @@ export default function Header() {
             <span className="font-heading text-lg font-bold uppercase leading-none tracking-tight sm:text-xl">
               Rock The Hock
               <span className="mt-0.5 block text-[11px] font-sans font-medium normal-case tracking-wide text-white/70">
-                Land Clearing
+                Driveways &amp; Land Clearing
               </span>
             </span>
           </a>
