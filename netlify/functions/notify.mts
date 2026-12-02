@@ -15,13 +15,11 @@
 //   TWILIO_FROM           the Twilio number texts come from, like +16145550100
 //   ALERT_SMS_TO          numbers to alert, comma separated, like +16143792170,+1614...
 //
-// 3. Emails the customer a "we got your request" confirmation from info@rthllc.com,
-//    through Google Workspace (smtp.gmail.com), when they gave an email address:
-//   CONFIRM_SMTP_USER     the Workspace mailbox that owns the info@ alias
-//   CONFIRM_SMTP_PASS     a Google app password for that mailbox (not the normal password)
+// 3. Emails the customer a "we got your request" confirmation from info@rthllc.com
+//    through Resend, when they gave an email address (rthllc.com must be verified in Resend):
+//   RESEND_API_KEY        Resend API key with sending access
 //   CONFIRM_FROM          optional, defaults to "Rock The Hock <info@rthllc.com>"
 import { getStore } from '@netlify/blobs';
-import nodemailer from 'nodemailer';
 import type { Config, Context } from '@netlify/functions';
 
 const RTH_LEADS_DB = 'b4cf92dc7128447c842b62f4542e70bd';
@@ -240,19 +238,24 @@ function confirmationText(lead: Lead): string {
 }
 
 async function sendConfirmation(lead: Lead): Promise<string> {
-  const user = process.env.CONFIRM_SMTP_USER;
-  const pass = process.env.CONFIRM_SMTP_PASS;
-  if (!user || !pass) return 'off';
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return 'off';
   if (!lead.email || !EMAIL_RE.test(lead.email)) return 'skipped';
-  const from = process.env.CONFIRM_FROM || 'Rock The Hock <info@rthllc.com>';
-  const transport = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
-  await transport.sendMail({
-    from,
-    replyTo: 'info@rthllc.com',
-    to: lead.email,
-    subject: 'We got your estimate request - Rock The Hock',
-    text: confirmationText(lead),
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.CONFIRM_FROM || 'Rock The Hock <info@rthllc.com>',
+      reply_to: 'info@rthllc.com',
+      to: [lead.email],
+      subject: 'We got your estimate request - Rock The Hock',
+      text: confirmationText(lead),
+    }),
   });
+  if (!res.ok) {
+    console.error('Confirmation email failed', res.status, (await res.text()).slice(0, 500));
+    return 'failed';
+  }
   return 'ok';
 }
 
