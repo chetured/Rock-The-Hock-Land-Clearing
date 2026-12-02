@@ -1,4 +1,4 @@
-import { TreePine, Phone, Mail, MapPin } from 'lucide-react';
+import { TreePine, Phone, Mail, MapPin, Facebook, Instagram } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
 import { LOCATION_PAGES, SERVICE_PAGES, pageUrl } from '@/lib/pages';
 
@@ -23,6 +23,34 @@ export default function Footer() {
             </div>
             <p className="mt-3 text-sm">Gravel driveway repair and land clearing, by one owner who answers the phone.</p>
             <p className="mt-3 text-sm">Serving Hocking County and southeast Ohio.</p>
+            <h3 className="mt-6 text-sm font-bold uppercase tracking-wide text-white">Follow our work</h3>
+            <div className="mt-3 flex gap-3">
+              <a
+                href={BUSINESS.facebook}
+                target="_blank"
+                rel="noopener"
+                aria-label="Rock The Hock on Facebook"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-orange"
+              >
+                <Facebook className="h-5 w-5" />
+              </a>
+              <a
+                href={BUSINESS.instagram}
+                target="_blank"
+                rel="noopener"
+                aria-label="Rock The Hock on Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-orange"
+              >
+                <Instagram className="h-5 w-5" />
+              </a>
+            </div>
+            <p className="mt-3 text-sm">
+              See before and after photos, ask a question in the comments, or{' '}
+              <a href={BUSINESS.facebook} target="_blank" rel="noopener" className="underline hover:text-white">
+                leave us a review on Facebook
+              </a>
+              .
+            </p>
           </div>
 
           <div>

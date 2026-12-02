@@ -1,7 +1,7 @@
 // Urgent alerts for every "Get an estimate now" request, sent from the server
 // so no private address, phone number or key is ever in the public site code.
 //
-//   POST /api/notify   {..lead details..}  -> {notion, sms}
+//   POST /api/notify   {..lead details..}  -> {notion, sms, confirm}
 //
 // 1. Adds a row to the "RTH Leads" Notion database (Status New, Source Website form).
 // 2. Texts an URGENT alert to each number in ALERT_SMS_TO through Twilio.
@@ -14,6 +14,11 @@
 //   TWILIO_AUTH_TOKEN     Twilio auth token
 //   TWILIO_FROM           the Twilio number texts come from, like +16145550100
 //   ALERT_SMS_TO          numbers to alert, comma separated, like +16143792170,+1614...
+//
+// 3. Emails the customer a "we got your request" confirmation from info@rthllc.com
+//    through Resend, when they gave an email address (rthllc.com must be verified in Resend):
+//   RESEND_API_KEY        Resend API key with sending access
+//   CONFIRM_FROM          optional, defaults to "Rock The Hock <info@rthllc.com>"
 import { getStore } from '@netlify/blobs';
 import type { Config, Context } from '@netlify/functions';
 
@@ -143,7 +148,7 @@ async function addToNotion(lead: Lead, received: Date): Promise<string> {
     'Next follow-up': { date: { start: followUp.toISOString().slice(0, 10) } },
   };
   if (lead.phone) properties.Phone = { phone_number: lead.phone };
-  if (lead.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) properties.Email = { email: lead.email };
+  if (lead.email && EMAIL_RE.test(lead.email)) properties.Email = { email: lead.email };
 
   const res = await fetch('https://api.notion.com/v1/pages', {
     method: 'POST',
@@ -202,6 +207,58 @@ async function sendTexts(lead: Lead): Promise<string> {
   return results.every(Boolean) ? 'ok' : results.some(Boolean) ? 'partial' : 'failed';
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function confirmationText(lead: Lead): string {
+  const first = (lead.name || '').split(/\s+/)[0];
+  const lines = [
+    `Hi ${first || 'there'},`,
+    '',
+    'Thanks for asking Rock The Hock for an estimate. We got your request and you do not need to send it again.',
+    '',
+    'What you sent us:',
+    lead.services?.length ? `- Work: ${lead.services.join(', ')}` : '',
+    lead.address || lead.town ? `- Where: ${lead.address || lead.town}` : '',
+    lead.phone ? `- Phone: ${lead.phone}` : '',
+    lead.fileCount ? `- Photos and videos: ${lead.fileCount}` : '',
+    '',
+    'What happens next:',
+    '1. We look over your photos and the property on the map.',
+    '2. We call or text you within one business day from (614) 379-2170. Please save that number.',
+    '3. If we need to see it in person, we set up a free site walk.',
+    '',
+    'Need it sooner, or want to add photos? Call or text (614) 379-2170, or just reply to this email.',
+    '',
+    'Rock The Hock',
+    'Gravel driveway repair and land clearing, Logan and the Hocking Hills',
+    'https://www.rthllc.com',
+    'Facebook: https://www.facebook.com/rockthehocklandclearing',
+  ];
+  return lines.filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+}
+
+async function sendConfirmation(lead: Lead): Promise<string> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return 'off';
+  if (!lead.email || !EMAIL_RE.test(lead.email)) return 'skipped';
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.CONFIRM_FROM || 'Rock The Hock <info@rthllc.com>',
+      reply_to: 'info@rthllc.com',
+      to: [lead.email],
+      subject: 'We got your estimate request - Rock The Hock',
+      text: confirmationText(lead),
+    }),
+  });
+  if (!res.ok) {
+    console.error('Confirmation email failed', res.status, (await res.text()).slice(0, 500));
+    return 'failed';
+  }
+  return 'ok';
+}
+
 // A few alerts per visitor per hour is plenty for a real customer.
 async function overLimit(context: Context): Promise<boolean> {
   try {
@@ -237,11 +294,12 @@ export default async (req: Request, context: Context) => {
   if (await overLimit(context)) return json({ error: 'Too many requests' }, 429);
 
   const received = new Date();
-  const [notion, sms] = await Promise.all([
+  const [notion, sms, confirm] = await Promise.all([
     addToNotion(lead, received).catch((e) => (console.error('Notion error', e), 'failed')),
     sendTexts(lead).catch((e) => (console.error('Text error', e), 'failed')),
+    sendConfirmation(lead).catch((e) => (console.error('Confirmation email error', e), 'failed')),
   ]);
-  return json({ notion, sms });
+  return json({ notion, sms, confirm });
 };
 
 export const config: Config = { path: '/api/notify' };
