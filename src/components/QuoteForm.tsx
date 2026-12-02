@@ -7,7 +7,9 @@ import {
   Loader2,
   LocateFixed,
   MapPin,
-  PartyPopper,
+  CheckCircle2,
+  Facebook,
+  Phone,
   Upload,
   Video,
   X,
@@ -188,6 +190,14 @@ export default function QuoteForm({ presetService }: { presetService?: string })
     setForm((f) => (f.services.includes(presetService) ? f : { ...f, services: [presetService] }));
     setStepIndex(0);
   }, [presetService]);
+
+  // Bring the confirmation into view so nobody is left wondering if it went through.
+  const doneRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (status !== 'success') return;
+    document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    doneRef.current?.focus({ preventScroll: true });
+  }, [status]);
 
   const onlyHauling = form.services.length > 0 && form.services.every((s) => HAULING_LABELS.includes(s));
   const hasHauling = form.services.some((s) => HAULING_LABELS.includes(s));
@@ -521,19 +531,58 @@ export default function QuoteForm({ presetService }: { presetService?: string })
   }
 
   if (status === 'success') {
+    const firstName = form.name.trim().split(/\s+/)[0];
+    const sent = uploads.filter((u) => u.status === 'done').length;
+    const where = [form.street, form.town].filter((x) => x.trim()).join(', ');
     return (
-      <section id="quote" className="section-pad bg-cream">
-        <div className="container-tight rounded-2xl border-2 border-forest/10 bg-white p-8 text-center shadow-sm sm:p-12">
-          <PartyPopper className="mx-auto h-12 w-12 text-orange" />
-          <h2 className="mt-4 text-3xl sm:text-4xl">Got it. Thank you!</h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-charcoal/80">
-            We'll look over your photos and the property on the map, then call or text you within one
-            business day with your estimate or to set up a quick site walk. Need it sooner? Call{' '}
-            <a href={`tel:${BUSINESS.phoneRaw}`} className="font-bold text-forest underline underline-offset-2">
-              {BUSINESS.phone}
-            </a>
-            .
+      <section id="quote" className="section-pad scroll-mt-16 bg-cream">
+        <div
+          role="status"
+          aria-live="polite"
+          className="container-tight rounded-2xl border-4 border-green-600 bg-white p-6 text-center shadow-lg sm:p-12"
+        >
+          <CheckCircle2 className="mx-auto h-16 w-16 text-green-600" />
+          <h2 ref={doneRef} tabIndex={-1} className="mt-4 text-3xl outline-none sm:text-4xl">
+            Request received{firstName ? `, ${firstName}` : ''}!
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-lg font-semibold text-charcoal">
+            Your estimate request was sent to Rock The Hock. You don't need to do anything else.
           </p>
+
+          <div className="mx-auto mt-6 max-w-md rounded-xl bg-cream p-4 text-left text-sm text-charcoal/90">
+            <p className="font-bold uppercase tracking-wide text-forest">What you sent us</p>
+            <ul className="mt-2 space-y-1">
+              {form.services.length > 0 && <li><span className="font-semibold">Work:</span> {form.services.join(', ')}</li>}
+              {where && <li><span className="font-semibold">Where:</span> {where}</li>}
+              {form.phone && <li><span className="font-semibold">We'll reach you at:</span> {form.phone}</li>}
+              {sent > 0 && <li><span className="font-semibold">Photos and videos:</span> {sent}</li>}
+            </ul>
+          </div>
+
+          <div className="mx-auto mt-6 max-w-md text-left">
+            <p className="font-bold uppercase tracking-wide text-forest">What happens next</p>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-charcoal/90">
+              <li>We look over your photos and the property on the map.</li>
+              <li>
+                We call or text you within one business day from {BUSINESS.phone}, so save that number.
+              </li>
+              <li>If we need to see it in person, we set up a free site walk.</li>
+            </ol>
+          </div>
+
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href={`tel:${BUSINESS.phoneRaw}`} className="btn-primary">
+              <Phone className="h-5 w-5" /> Need it sooner? Call {BUSINESS.phone}
+            </a>
+            <a
+              href={BUSINESS.facebook}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 font-bold text-forest underline underline-offset-4"
+            >
+              <Facebook className="h-5 w-5" /> See our work on Facebook
+            </a>
+          </div>
         </div>
       </section>
     );
