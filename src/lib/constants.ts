@@ -69,6 +69,11 @@ export const SERVICES = [
     blurb: 'Cut in new driveways and build gravel drives.',
   },
   {
+    id: 'driveway-repair',
+    label: 'Driveway repair: potholes, washouts and re-grading',
+    blurb: 'Fix potholes, ruts and washouts for good: re-grade, fix the drainage and add fresh stone.',
+  },
+  {
     id: 'post-holes-fence-driving',
     label: 'Post holes and fence post driving',
     blurb: 'Auger post holes and drive fence posts.',
