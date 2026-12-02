@@ -217,6 +217,87 @@ export const SITE_SERVICES: LandingPage[] = [
   },
   {
     kind: 'service',
+    slug: 'driveway-repair',
+    navLabel: 'Driveway repair',
+    service: 'Gravel Driveway Repair',
+    area: 'Logan, OH',
+    description:
+      'Gravel driveway repair in Logan and the Hocking Hills: potholes, washouts, ruts, re-grading, crowning, culverts and new stone. Free estimate: (614) 379-2170.',
+    intro:
+      'Potholes every spring, ruts down both sides, gravel in the ditch after every storm. Most worn-out drives around Logan and the Hocking Hills do not need a rebuild. They need the shape and the drainage fixed, then fresh stone. We do all of it with our own track loader, power rake and dump truck, so one crew handles the repair from start to finish.',
+    serviceType: 'Gravel driveway repair',
+    presetService: 'Driveway repair: potholes, washouts and re-grading',
+    sections: [
+      {
+        heading: 'Driveway repairs we do',
+        paragraphs: [],
+        bullets: [
+          'Pothole and rut repair: cut the surface down, re-shape and re-compact',
+          'Washed-out driveway repair on hills and creek crossings',
+          'Re-grading and re-crowning so water runs off the side, not down the middle',
+          'Power-rake re-dressing: pull stone back from the edges and level the surface',
+          'New top stone delivered in our own dump truck and spread with the loader',
+          'Ditch cleanout, water bars and culvert replacement',
+          'Soft spots dug out and rebuilt with base stone and fabric',
+          'Widening, turnarounds and parking pads added to an existing drive',
+        ],
+      },
+      {
+        heading: 'Why gravel drives fail here',
+        paragraphs: [
+          'Hocking County clay holds water and the hills send it straight down your drive. Once water runs down the center, it washes the fine stone out, opens potholes and cuts ruts, and every freeze and thaw makes them bigger. Dumping more gravel on top fills the holes for a few months, but the water keeps running the same way and the holes come back.',
+          'A lasting repair fixes the cause: we re-shape the surface with a crown or cross slope, give the water a ditch or a water bar to leave by, clear or replace culverts that are plugged or crushed, and only then put down fresh crushed stone that packs into a hard surface.',
+        ],
+      },
+      {
+        heading: 'How a repair goes',
+        paragraphs: [
+          'Send a few photos or a short video of the worst stretches through the estimate form, with the rough length of the drive. We look at it on the satellite map, and for bigger jobs we walk it with you. You get a written quote that lists grading, stone and trucking, culvert work if any, fuel and equipment delivery as separate lines.',
+          'Most repairs on a typical country drive take one day. We power-rake or cut the surface, re-shape and compact it, fix the drainage, then spread and pack new stone.',
+        ],
+      },
+      {
+        heading: 'Repair, re-dress or rebuild?',
+        paragraphs: [
+          'If the base is solid and the problem is potholes and loose stone, a re-dress with the power rake and a load or two of top stone fixes it. If water is cutting channels or the drive sinks when wet, the base and drainage need work first. If the drive is mostly mud with stone pushed into it, a rebuild with new base stone, and sometimes fabric, is the better buy. We will tell you which one your drive needs, and we do not sell a rebuild when a repair will do.',
+        ],
+      },
+      {
+        heading: 'Where we repair driveways',
+        paragraphs: [
+          'We repair gravel drives in Logan and across Hocking County, around Rockbridge, Laurelville, South Bloomingville and the Hocking Hills State Park area, and in Sugar Grove, Nelsonville, Lancaster, Athens and McArthur. Cabin and rental owners in the Hocking Hills are a big part of our work, since guests need a drive they can get up in any weather.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much does gravel driveway repair cost?',
+        a: 'It depends on the length, how much re-grading and drainage work it needs, and how many loads of stone. A short re-dress with one or two loads is often a half-day job; a long drive with washouts and a culvert is more. Send photos and the rough length through the estimate form for a written, itemized quote.',
+      },
+      {
+        q: 'Can you fix potholes that keep coming back?',
+        a: 'Yes. Potholes come back when water sits on or runs down the drive. We cut the surface down below the holes, re-shape it so water runs off, compact it and add fresh crushed stone, so the fix lasts instead of washing out again.',
+      },
+      {
+        q: 'Can you repair a washed-out driveway on a hill?',
+        a: 'Yes. Steep drives are most of what we see in the Hocking Hills. We re-grade, add water bars and ditches to turn the water off, and use a larger base stone where needed so the surface stays put.',
+      },
+      {
+        q: 'Do you bring the gravel?',
+        a: 'Yes. We haul crushed limestone and base stone from local quarries in our own International 4700 dump truck and spread it with the track loader, so there is no separate trucking company to schedule.',
+      },
+      {
+        q: 'How soon can you come out?',
+        a: 'Most driveway repairs near Logan can be scheduled within a week or two. Call or text (614) 379-2170, or send photos through the estimate form, and we will give you a date with the quote.',
+      },
+      {
+        q: 'Do you repair cabin and rental driveways in the Hocking Hills?',
+        a: 'Yes. We work around guest check-ins and can usually finish a cabin drive in a day so it is ready for the next booking.',
+      },
+    ],
+  },
+  {
+    kind: 'service',
     slug: 'septic-tank-installation',
     navLabel: 'Septic tank installation',
     service: 'Septic Tank Installation',

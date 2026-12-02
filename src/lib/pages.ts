@@ -18,6 +18,7 @@ const PAGE_PHOTOS: Record<string, PhotoKey[]> = {
   'fence-line-clearing': ['forksStone', 'overgrownField'],
   'food-plot-trail-clearing': ['laneThroughTrees', 'overgrownField'],
   'gravel-driveways': ['drivewayGrading', 'hillsideDrive'],
+  'driveway-repair': ['hillsideDrive', 'drivewayGrading'],
   'septic-tank-installation': ['forksStone', 'drivewayGrading'],
   'gravel-delivery-hauling': ['hillsideDrive', 'forksStone'],
   'post-hole-digging': ['forksStone', 'cat289d3'],

@@ -36,7 +36,7 @@ export function headFor(path: string): Head {
       path: '/',
       title: 'Land Clearing & Forestry Mulching in Logan, OH | Rock The Hock',
       description:
-        'Land clearing services, forestry mulching, brush clearing, gravel driveways and septic installs in Logan, the Hocking Hills and southeast Ohio. Free estimates: (614) 379-2170.',
+        'Land clearing services, forestry mulching, brush clearing, gravel driveway repair and septic installs in Logan, the Hocking Hills and southeast Ohio. Free estimates: (614) 379-2170.',
       canonical: `${SITE}/`,
       image: `${SITE}${PHOTOS_BASE}${SHARE_PHOTO.file}`,
       jsonLd: [faqSchema(FAQ_ITEMS)],
