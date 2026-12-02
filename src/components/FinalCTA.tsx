@@ -1,4 +1,4 @@
-import { Phone } from 'lucide-react';
+import { Phone, Facebook, Instagram } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
 import { trackEvent } from '@/lib/analytics';
 
@@ -22,6 +22,29 @@ export default function FinalCTA() {
           >
             <Phone className="h-5 w-5" /> {BUSINESS.phone}
           </a>
+        </div>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 text-sm text-white/90 sm:flex-row">
+          <span>See our latest driveway and clearing jobs:</span>
+          <span className="flex gap-3">
+            <a
+              href={BUSINESS.facebook}
+              target="_blank"
+              rel="noopener"
+              onClick={() => trackEvent('social_click', { network: 'facebook', location: 'final_cta' })}
+              className="inline-flex items-center gap-1.5 font-bold underline-offset-4 hover:underline"
+            >
+              <Facebook className="h-5 w-5" /> Facebook
+            </a>
+            <a
+              href={BUSINESS.instagram}
+              target="_blank"
+              rel="noopener"
+              onClick={() => trackEvent('social_click', { network: 'instagram', location: 'final_cta' })}
+              className="inline-flex items-center gap-1.5 font-bold underline-offset-4 hover:underline"
+            >
+              <Instagram className="h-5 w-5" /> Instagram
+            </a>
+          </span>
         </div>
       </div>
     </section>
