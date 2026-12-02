@@ -171,10 +171,14 @@ export const EQUIPMENT_MAIN = {
 export const EQUIPMENT: readonly EquipmentItem[] = [
   {
     label: 'Wolverine 6-way dozer blade',
+    image: '/equipment/wolverine-6-way-dozer-blade.jpg',
+    contain: true,
     blurb: 'Angles, tilts and pushes. Cuts the crown back into a driveway, spreads stone evenly and shapes ditches and pads.',
   },
   {
     label: 'Wolverine Rock Hound',
+    image: '/equipment/wolverine-rock-hound.jpg',
+    contain: true,
     blurb: 'Rakes and sifts rocks, roots and debris out of the soil, and pulls loose stone back onto worn driveway edges.',
   },
   {
@@ -184,6 +188,8 @@ export const EQUIPMENT: readonly EquipmentItem[] = [
   },
   {
     label: 'Wolverine grapple bucket',
+    image: '/equipment/wolverine-grapple-bucket.jpg',
+    contain: true,
     blurb: 'Grabs brush, logs, stumps and storm debris and loads them into the dump truck for haul-off.',
   },
   {
