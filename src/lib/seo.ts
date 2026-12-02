@@ -114,7 +114,7 @@ Legal name: ${BUSINESS.legalName}. A Red Brick Ranch company.
 Send photos and the rough driveway length or acreage through the website form, or call or text. Driveway jobs are priced by length, re-grading and drainage work, and loads of stone. Every clearing job gets a terrain rating (tier 1 to 3) and a brush density rating (tier 1 to 3). Written quotes list fuel surcharge and equipment delivery as separate line items. Ground too steep to work safely is left out of the measured area. Land clearing and forestry mulching in Hocking County typically prices between about $1,200 and $5,000 per acre, plus equipment delivery and fuel as separate lines. The 72-inch drum mulcher handles trees up to about 6 to 8 inches at the base.
 
 ## Equipment
-Cat 289D3 compact track loader (high flow), Wolverine 6-way dozer blade, Wolverine Rock Hound, Wolverine grapple bucket, Raytree RMDM72SS 72-inch drum mulcher, Top Cat HDRC 72-inch brush cutter, Raytree RMSC78 power rake, Raytree RMA42 auger, GIYI GY-D680 post driver, International 4700 dump truck, Ford F-350 flatbed, tilt trailer.
+Cat 289D3 compact track loader (high flow), 6-way dozer blade, Rock Hound rock rake, grapple bucket, Raytree RMDM72SS 72-inch drum mulcher, Top Cat HDRC 72-inch brush cutter, Raytree RMSC78 power rake, Raytree RMA42 auger, GIYI GY-D680 post driver, International 4700 dump truck, Ford F-350 flatbed, tilt trailer.
 
 ## Services
 ${group('service')}
