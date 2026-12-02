@@ -39,7 +39,7 @@ export default function Header() {
             <span className="font-heading text-lg font-bold uppercase leading-none tracking-tight sm:text-xl">
               Rock The Hock
               <span className="mt-0.5 block text-[11px] font-sans font-medium normal-case tracking-wide text-white/70">
-                Driveways &amp; Land Clearing
+                Driveways · Excavation · Land Clearing
               </span>
             </span>
           </a>
