@@ -210,7 +210,8 @@ export const EQUIPMENT: readonly EquipmentItem[] = [
   },
   {
     label: 'Hydraulic post driver',
-    image: '/photos/equipment/post-driver.jpg',
+    image: '/equipment/post-driver.jpg',
+    contain: true,
     blurb: 'Drives T-posts and pointed wood line posts straight and tight, so fence lines go up fast.',
   },
   {
