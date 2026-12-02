@@ -170,14 +170,14 @@ export const EQUIPMENT_MAIN = {
 
 export const EQUIPMENT: readonly EquipmentItem[] = [
   {
-    label: 'Wolverine 6-way dozer blade',
-    image: '/equipment/wolverine-6-way-dozer-blade.jpg',
+    label: '6-way dozer blade',
+    image: '/equipment/6-way-dozer-blade.jpg',
     contain: true,
     blurb: 'Angles, tilts and pushes. Cuts the crown back into a driveway, spreads stone evenly and shapes ditches and pads.',
   },
   {
-    label: 'Wolverine Rock Hound',
-    image: '/equipment/wolverine-rock-hound.jpg',
+    label: 'Rock Hound rock rake',
+    image: '/equipment/rock-hound.jpg',
     contain: true,
     blurb: 'Rakes and sifts rocks, roots and debris out of the soil, and pulls loose stone back onto worn driveway edges.',
   },
@@ -187,8 +187,8 @@ export const EQUIPMENT: readonly EquipmentItem[] = [
     blurb: 'Levels and finishes ground after clearing, preps seed beds and food plots, and dresses gravel driveways.',
   },
   {
-    label: 'Wolverine grapple bucket',
-    image: '/equipment/wolverine-grapple-bucket.jpg',
+    label: 'Grapple bucket',
+    image: '/equipment/grapple-bucket.jpg',
     contain: true,
     blurb: 'Grabs brush, logs, stumps and storm debris and loads them into the dump truck for haul-off.',
   },
@@ -277,7 +277,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'What equipment do you bring to a driveway or land clearing job?',
-    a: 'We own everything we run: a high-flow Cat 289D3 compact track loader, a Wolverine 6-way dozer blade, Rock Hound and grapple bucket, a Raytree 72-inch drum mulcher, a Top Cat 72-inch brush cutter, a power rake, an auger, a post driver and pallet forks. We haul it on our Ford F-350 and tilt trailer, and our International 4700 dump truck brings gravel in and hauls debris out.',
+    a: 'We own everything we run: a high-flow Cat 289D3 compact track loader, a 6-way dozer blade, a Rock Hound rock rake, a grapple bucket, a Raytree 72-inch drum mulcher, a Top Cat 72-inch brush cutter, a power rake, an auger, a post driver and pallet forks. We haul it on our Ford F-350 and tilt trailer, and our International 4700 dump truck brings gravel in and hauls debris out.',
   },
   {
     q: 'Do you deliver gravel and haul stuff away?',
