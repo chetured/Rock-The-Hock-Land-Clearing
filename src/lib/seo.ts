@@ -34,9 +34,9 @@ export function headFor(path: string): Head {
   if (!page) {
     return {
       path: '/',
-      title: 'Gravel Driveway Repair & Land Clearing in Logan, OH | Rock The Hock',
+      title: 'Driveways · Excavation · Land Clearing in Logan, OH | Rock The Hock',
       description:
-        'Gravel driveway repair, refresh and new driveways in Logan and the Hocking Hills, plus land clearing, forestry mulching and fence lines. Free estimates: (614) 379-2170.',
+        'Driveways · Excavation · Land Clearing in Logan and the Hocking Hills. Gravel driveway repair and new driveways, excavation, forestry mulching and fence lines. Free estimates: (614) 379-2170.',
       canonical: `${SITE}/`,
       image: `${SITE}${PHOTOS_BASE}${SHARE_PHOTO.file}`,
       jsonLd: [faqSchema(FAQ_ITEMS)],
