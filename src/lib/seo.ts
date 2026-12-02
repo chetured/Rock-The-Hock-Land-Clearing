@@ -34,9 +34,9 @@ export function headFor(path: string): Head {
   if (!page) {
     return {
       path: '/',
-      title: 'Land Clearing & Forestry Mulching in Logan, OH | Rock The Hock',
+      title: 'Gravel Driveway Repair & Land Clearing in Logan, OH | Rock The Hock',
       description:
-        'Land clearing services, forestry mulching, brush clearing, gravel driveway repair and septic installs in Logan, the Hocking Hills and southeast Ohio. Free estimates: (614) 379-2170.',
+        'Gravel driveway repair, refresh and new driveways in Logan and the Hocking Hills, plus land clearing, forestry mulching and fence lines. Free estimates: (614) 379-2170.',
       canonical: `${SITE}/`,
       image: `${SITE}${PHOTOS_BASE}${SHARE_PHOTO.file}`,
       jsonLd: [faqSchema(FAQ_ITEMS)],
@@ -106,15 +106,15 @@ export function llmsTxt(): string {
   const group = (kind: string) => ALL_PAGES.filter((p) => p.kind === kind).map(line).join('\n');
   return `# ${BUSINESS.name}
 
-> Owner-operated land clearing and forestry mulching contractor based in Logan, Ohio (Hocking County). Serves the Hocking Hills, Hocking County and southeast Ohio: Fairfield, Athens, Vinton, Perry and Pickaway counties. Free on-site estimates. Phone and text ${BUSINESS.phone}. Email ${BUSINESS.email}. Website ${SITE}/
+> Owner-operated gravel driveway repair, driveway building, land clearing and forestry mulching contractor based in Logan, Ohio (Hocking County). Driveway repair and refresh (potholes, ruts, washouts, re-grading, drainage and new stone) is the main specialty. Serves the Hocking Hills, Hocking County and southeast Ohio: Fairfield, Athens, Vinton, Perry and Pickaway counties. Free on-site estimates. Phone and text ${BUSINESS.phone}. Email ${BUSINESS.email}. Website ${SITE}/
 
 Legal name: ${BUSINESS.legalName}. A Red Brick Ranch company.
 
 ## How quotes work
-Send photos and rough acreage through the website form, or call or text. Every clearing job gets a terrain rating (tier 1 to 3) and a brush density rating (tier 1 to 3). Written quotes list fuel surcharge and equipment delivery as separate line items. Ground too steep to work safely is left out of the measured area. Land clearing and forestry mulching in Hocking County typically prices between about $1,200 and $5,000 per acre, plus equipment delivery and fuel as separate lines. The 72-inch drum mulcher handles trees up to about 6 to 8 inches at the base.
+Send photos and the rough driveway length or acreage through the website form, or call or text. Driveway jobs are priced by length, re-grading and drainage work, and loads of stone. Every clearing job gets a terrain rating (tier 1 to 3) and a brush density rating (tier 1 to 3). Written quotes list fuel surcharge and equipment delivery as separate line items. Ground too steep to work safely is left out of the measured area. Land clearing and forestry mulching in Hocking County typically prices between about $1,200 and $5,000 per acre, plus equipment delivery and fuel as separate lines. The 72-inch drum mulcher handles trees up to about 6 to 8 inches at the base.
 
 ## Equipment
-Cat 289D3 compact track loader (high flow), Raytree RMDM72SS 72-inch drum mulcher, Top Cat HDRC 72-inch brush cutter, Raytree RMSC78 power rake, Raytree RMA42 auger, GIYI GY-D680 post driver, International 4700 dump truck, Ford F-350 flatbed, tilt trailer.
+Cat 289D3 compact track loader (high flow), Wolverine 6-way dozer blade, Wolverine Rock Hound, Wolverine grapple bucket, Raytree RMDM72SS 72-inch drum mulcher, Top Cat HDRC 72-inch brush cutter, Raytree RMSC78 power rake, Raytree RMA42 auger, GIYI GY-D680 post driver, International 4700 dump truck, Ford F-350 flatbed, tilt trailer.
 
 ## Services
 ${group('service')}

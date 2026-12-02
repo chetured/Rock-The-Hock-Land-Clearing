@@ -38,7 +38,13 @@ const PAGE_PHOTOS: Record<string, PhotoKey[]> = {
 const withPhotos = (pages: LandingPage[]) =>
   pages.map((p) => ({ ...p, photos: p.photos ?? (PAGE_PHOTOS[p.slug] ?? []).map((k) => PHOTOS[k]) }));
 
-export const SERVICE_PAGES: LandingPage[] = withPhotos([...CLEARING_SERVICES, ...SITE_SERVICES]);
+// Driveway work is what we want to be known for, so those pages lead every list.
+const DRIVEWAY_FIRST = ['driveway-repair', 'gravel-driveways', 'gravel-delivery-hauling'];
+const byDrivewayFirst = (a: LandingPage, b: LandingPage) => {
+  const rank = (p: LandingPage) => (DRIVEWAY_FIRST.includes(p.slug) ? DRIVEWAY_FIRST.indexOf(p.slug) : 99);
+  return rank(a) - rank(b);
+};
+export const SERVICE_PAGES: LandingPage[] = withPhotos([...SITE_SERVICES, ...CLEARING_SERVICES].sort(byDrivewayFirst));
 export const RENTAL_PAGES: LandingPage[] = withPhotos(RENTAL_LIST);
 export const LOCATION_PAGES: LandingPage[] = withPhotos(TOWN_PAGES);
 // Rental pages are hidden for now (Shay, 2026-11-25): kept in content but not built or linked.

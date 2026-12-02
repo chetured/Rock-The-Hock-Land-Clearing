@@ -38,6 +38,27 @@ export const GA_MEASUREMENT_ID = 'G-R3CFMSQF04';
 
 export const SERVICES = [
   {
+    id: 'driveway-repair',
+    label: 'Gravel driveway repair and refresh',
+    blurb: 'Potholes, ruts and washouts fixed for good: re-grade, fix the drainage, then fresh stone packed down.',
+  },
+  {
+    id: 'driveway-cut-ins-gravel',
+    label: 'New gravel driveways and cut-ins',
+    blurb: 'Cut in a new drive, build the base and lay the stone, plus turnarounds and parking pads.',
+  },
+  {
+    id: 'gravel-dirt-delivery',
+    label: 'Gravel, topsoil and fill dirt delivery',
+    blurb:
+      'Our own dump truck brings gravel, stone, topsoil, fill dirt and mulch, and our track loader spreads it.',
+  },
+  {
+    id: 'grading-seed-bed-power-rake',
+    label: 'Grading and seed bed prep with a power rake',
+    blurb: 'Level and finish ground, re-dress gravel and prep a clean seed bed for grass.',
+  },
+  {
     id: 'forestry-mulching',
     label: 'Forestry mulching',
     blurb:
@@ -45,8 +66,13 @@ export const SERVICES = [
   },
   {
     id: 'lot-homesite-clearing',
-    label: 'Lot and homesite clearing',
-    blurb: 'Open up a building site, cabin pad or camper spot.',
+    label: 'Land and lot clearing',
+    blurb: 'Open up a building site, cabin pad, camper spot or pasture.',
+  },
+  {
+    id: 'fence-property-line-clearing',
+    label: 'Fence line and property line clearing',
+    blurb: 'Clear fence and property lines clean and fast, ready for new fence.',
   },
   {
     id: 'overgrowth-brush-cutting',
@@ -54,24 +80,9 @@ export const SERVICES = [
     blurb: 'Reclaim fields, pastures and overgrown acreage.',
   },
   {
-    id: 'fence-property-line-clearing',
-    label: 'Fence line and property line clearing',
-    blurb: 'Clear fence and property lines clean and fast.',
-  },
-  {
     id: 'trails-hunting-lanes-food-plots',
     label: 'Trails, hunting lanes and food plot prep',
     blurb: 'Cut trails, shooting lanes and prep food plots.',
-  },
-  {
-    id: 'driveway-cut-ins-gravel',
-    label: 'Driveway cut-ins and gravel driveway construction',
-    blurb: 'Cut in new driveways and build gravel drives.',
-  },
-  {
-    id: 'driveway-repair',
-    label: 'Driveway repair: potholes, washouts and re-grading',
-    blurb: 'Fix potholes, ruts and washouts for good: re-grade, fix the drainage and add fresh stone.',
   },
   {
     id: 'post-holes-fence-driving',
@@ -79,21 +90,10 @@ export const SERVICES = [
     blurb: 'Auger post holes and drive fence posts.',
   },
   {
-    id: 'grading-seed-bed-power-rake',
-    label: 'Grading and seed bed prep with a power rake',
-    blurb: 'Power-rake and prep a clean seed bed for grass.',
-  },
-  {
     id: 'septic-tank-installation',
     label: 'Septic tank installation',
     blurb:
       'New and replacement septic tank installs, including excavation and backfill. We walk the site and quote it with you.',
-  },
-  {
-    id: 'gravel-dirt-delivery',
-    label: 'Gravel, topsoil and fill dirt delivery',
-    blurb:
-      'Our own dump truck brings gravel, stone, topsoil, fill dirt and mulch, and our track loader spreads it.',
   },
   {
     id: 'debris-haul-off',
@@ -107,6 +107,10 @@ export const SERVICES = [
       'Long tilt trailer and a flatbed truck for moving skid steers, tractors, mowers, campers and materials.',
   },
 ] as const;
+
+// Driveway jobs get their own estimate questions (length, problems, photo)
+// instead of the acreage and Tier 1/2/3 terrain and brush steps.
+export const DRIVEWAY_SERVICE_IDS = ['driveway-repair', 'driveway-cut-ins-gravel', 'grading-seed-bed-power-rake'] as const;
 
 // Service ids that are trucking jobs. When a visitor picks only these, the
 // quote form asks what and how much to haul instead of acreage and vegetation.
@@ -160,11 +164,28 @@ export const EQUIPMENT_MAIN = {
   label: 'Cat 289D3 compact track loader',
   image: '/photos/equipment/cat-289d3-compact-track-loader.jpg',
   blurb:
-    'The machine that does the work. High-flow hydraulics run the drum mulcher at full power, and the wide rubber tracks spread its weight so it can work soft, wet and sloped Hocking County ground without rutting your yard.',
-  specs: ['High-flow hydraulics for the mulcher', 'Rubber tracks, low ground pressure', 'Quick-attach for every tool below'],
+    'The machine that does the work. It runs the dozer blade and power rake that re-shape driveways, and its high-flow hydraulics run the drum mulcher at full power. Wide rubber tracks spread its weight, so it works soft, wet and sloped Hocking County ground without rutting your yard.',
+  specs: ['Grades and re-crowns driveways', 'High-flow hydraulics for the mulcher', 'Rubber tracks, low ground pressure', 'Quick-attach for every tool below'],
 };
 
 export const EQUIPMENT: readonly EquipmentItem[] = [
+  {
+    label: 'Wolverine 6-way dozer blade',
+    blurb: 'Angles, tilts and pushes. Cuts the crown back into a driveway, spreads stone evenly and shapes ditches and pads.',
+  },
+  {
+    label: 'Wolverine Rock Hound',
+    blurb: 'Rakes and sifts rocks, roots and debris out of the soil, and pulls loose stone back onto worn driveway edges.',
+  },
+  {
+    label: 'Raytree 78-inch power rake',
+    image: '/photos/equipment/power-rake.jpg',
+    blurb: 'Levels and finishes ground after clearing, preps seed beds and food plots, and dresses gravel driveways.',
+  },
+  {
+    label: 'Wolverine grapple bucket',
+    blurb: 'Grabs brush, logs, stumps and storm debris and loads them into the dump truck for haul-off.',
+  },
   {
     label: 'Raytree 72-inch drum mulcher',
     image: '/photos/equipment/drum-mulcher.jpg',
@@ -175,11 +196,6 @@ export const EQUIPMENT: readonly EquipmentItem[] = [
     label: 'Top Cat 72-inch brush cutter',
     image: '/photos/equipment/brush-cutter.jpg',
     blurb: 'Knocks down thick weeds, briars and overgrown fields fast, and cleans up fence lines and field edges.',
-  },
-  {
-    label: 'Raytree 78-inch power rake',
-    image: '/photos/equipment/power-rake.jpg',
-    blurb: 'Levels and finishes ground after clearing, preps seed beds and food plots, and dresses gravel driveways.',
   },
   {
     label: 'Raytree auger',
@@ -214,6 +230,18 @@ export const EQUIPMENT_HAULING: readonly EquipmentItem[] = [
 
 export const FAQ_ITEMS = [
   {
+    q: 'Who repairs gravel driveways near me in Logan and the Hocking Hills?',
+    a: 'Rock The Hock, based in Logan, Ohio. We fix potholes, ruts and washouts, re-grade and re-crown the drive so water runs off, clear ditches and culverts, and bring fresh stone in our own dump truck. Call or text (614) 379-2170 or send photos through the estimate form.',
+  },
+  {
+    q: 'How much does it cost to repair or refresh a gravel driveway?',
+    a: 'It depends on the length, how much re-grading and drainage work it needs, and how many loads of stone. A short refresh with one or two loads is often a half-day job. Send the rough length and a few photos of the worst spots and we will send a written, itemized quote.',
+  },
+  {
+    q: 'Why do my driveway potholes keep coming back?',
+    a: 'Water. When it sits on the drive or runs down the middle, it washes out the fine stone and the holes return after every freeze and thaw. We fix the shape and the drainage first, then add stone, so the repair lasts.',
+  },
+  {
     q: 'Is there a land clearing company near me in the Hocking Hills?',
     a: 'Yes. Rock The Hock Land Clearing is based in Logan, Ohio, the county seat of Hocking County. We do forestry mulching, land clearing, brush clearing, gravel driveways and septic tank installs across Hocking, Fairfield, Athens, Vinton, Perry and Pickaway counties. Call or text (614) 379-2170.',
   },
@@ -242,8 +270,8 @@ export const FAQ_ITEMS = [
     a: 'Mulching takes stumps down to about ground level. Let us know if you need them fully removed for building.',
   },
   {
-    q: 'What equipment do you bring to a land clearing job?',
-    a: 'We own everything we run: a high-flow Cat 289D3 compact track loader, a Raytree 72-inch drum mulcher, a Top Cat 72-inch brush cutter, a power rake, an auger, a post driver and pallet forks. We haul it on our Ford F-350 and tilt trailer, and our International 4700 dump truck brings gravel in and hauls debris out.',
+    q: 'What equipment do you bring to a driveway or land clearing job?',
+    a: 'We own everything we run: a high-flow Cat 289D3 compact track loader, a Wolverine 6-way dozer blade, Rock Hound and grapple bucket, a Raytree 72-inch drum mulcher, a Top Cat 72-inch brush cutter, a power rake, an auger, a post driver and pallet forks. We haul it on our Ford F-350 and tilt trailer, and our International 4700 dump truck brings gravel in and hauls debris out.',
   },
   {
     q: 'Do you deliver gravel and haul stuff away?',

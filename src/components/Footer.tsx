@@ -21,7 +21,7 @@ export default function Footer() {
               <TreePine className="h-7 w-7 text-orange" />
               <span className="font-heading text-lg font-bold uppercase">Rock The Hock</span>
             </div>
-            <p className="mt-3 text-sm">Land clearing done right, by one owner who answers the phone.</p>
+            <p className="mt-3 text-sm">Gravel driveway repair and land clearing, by one owner who answers the phone.</p>
             <p className="mt-3 text-sm">Serving Hocking County and southeast Ohio.</p>
           </div>
 

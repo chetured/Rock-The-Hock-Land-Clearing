@@ -17,6 +17,7 @@ import {
   FORM_ENDPOINT,
   HAULING_AMOUNTS,
   HAULING_MATERIALS,
+  DRIVEWAY_SERVICE_IDS,
   HAULING_SERVICE_IDS,
   SERVICES,
 } from '@/lib/constants';
@@ -83,6 +84,20 @@ const SIZES = ['Under 1 acre', '1 to 3 acres', '3 to 10 acres', '10+ acres', 'No
 const HOW_SOON = ['ASAP', 'Within 2 weeks', 'Within a month', 'Just planning'];
 const CONTACT = ['Call', 'Text', 'Email'];
 const REFERRAL = ['Google', 'Facebook', 'Nextdoor', 'Saw our truck/sign', 'Friend or neighbor', 'Other'];
+const DRIVEWAY_LENGTHS = ['Under 200 feet', '200 to 500 feet', '500 to 1,000 feet', 'Over 1,000 feet', 'Not sure'];
+const DRIVEWAY_PROBLEMS = [
+  'Potholes',
+  'Ruts or a hump down the middle',
+  'Washed out after rain',
+  'Standing water or soft spots',
+  'Gravel worn thin, needs fresh stone',
+  'Culvert or ditch plugged or crushed',
+  'Too narrow, or needs a turnaround',
+  'Brand new driveway',
+];
+const DRIVEWAY_LABELS: string[] = SERVICES.filter((s) =>
+  (DRIVEWAY_SERVICE_IDS as readonly string[]).includes(s.id),
+).map((s) => s.label);
 const HAULING_LABELS: string[] = SERVICES.filter((s) =>
   (HAULING_SERVICE_IDS as readonly string[]).includes(s.id),
 ).map((s) => s.label);
@@ -92,6 +107,8 @@ type FormState = {
   approxSize: string;
   haulMaterial: string;
   haulAmount: string;
+  drivewayLength: string;
+  drivewayProblems: string[];
   terrainTier: number;
   brushTier: number;
   items: string[];
@@ -114,6 +131,8 @@ const initialState: FormState = {
   approxSize: '',
   haulMaterial: '',
   haulAmount: '',
+  drivewayLength: '',
+  drivewayProblems: [],
   terrainTier: 0,
   brushTier: 0,
   items: [],
@@ -131,9 +150,10 @@ const initialState: FormState = {
   company: '',
 };
 
-type StepId = 'work' | 'terrain' | 'brush' | 'items' | 'walk' | 'where' | 'contact';
+type StepId = 'work' | 'driveway' | 'terrain' | 'brush' | 'items' | 'walk' | 'where' | 'contact';
 const STEP_TITLES: Record<StepId, string> = {
   work: 'What do you need?',
+  driveway: 'Tell us about your driveway',
   terrain: 'Rate your terrain',
   brush: 'Rate your brush',
   items: 'Trees and other items',
@@ -171,8 +191,16 @@ export default function QuoteForm({ presetService }: { presetService?: string })
 
   const onlyHauling = form.services.length > 0 && form.services.every((s) => HAULING_LABELS.includes(s));
   const hasHauling = form.services.some((s) => HAULING_LABELS.includes(s));
+  const hasDriveway = form.services.some((s) => DRIVEWAY_LABELS.includes(s));
+  // Driveway and hauling jobs skip the acreage and Tier 1/2/3 land questions.
+  const onlyDriveway =
+    hasDriveway && form.services.every((s) => DRIVEWAY_LABELS.includes(s) || HAULING_LABELS.includes(s));
   const steps: StepId[] = onlyHauling
     ? ['work', 'walk', 'where', 'contact']
+    : onlyDriveway
+    ? ['work', 'driveway', 'walk', 'where', 'contact']
+    : hasDriveway
+    ? ['work', 'driveway', 'terrain', 'brush', 'items', 'walk', 'where', 'contact']
     : ['work', 'terrain', 'brush', 'items', 'walk', 'where', 'contact'];
   const step = steps[Math.min(stepIndex, steps.length - 1)];
   const isLast = stepIndex >= steps.length - 1;
@@ -180,7 +208,7 @@ export default function QuoteForm({ presetService }: { presetService?: string })
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((f) => ({ ...f, [key]: value }));
   }
-  function toggle(key: 'services' | 'items', value: string) {
+  function toggle(key: 'services' | 'items' | 'drivewayProblems', value: string) {
     setForm((f) => ({
       ...f,
       [key]: f[key].includes(value) ? f[key].filter((s) => s !== value) : [...f[key], value],
@@ -254,7 +282,9 @@ export default function QuoteForm({ presetService }: { presetService?: string })
   function stepValid(id: StepId = step): boolean {
     switch (id) {
       case 'work':
-        return form.services.length > 0 && (onlyHauling ? !!form.haulMaterial : !!form.approxSize);
+        return form.services.length > 0 && (onlyHauling ? !!form.haulMaterial : onlyDriveway || !!form.approxSize);
+      case 'driveway':
+        return !!form.drivewayLength;
       case 'terrain':
         return form.terrainTier > 0;
       case 'brush':
@@ -319,6 +349,8 @@ export default function QuoteForm({ presetService }: { presetService?: string })
         body: JSON.stringify({
           services: form.services,
           size: form.approxSize,
+          drivewayLength: form.drivewayLength,
+          drivewayProblems: form.drivewayProblems,
           terrainTier: terrain,
           brushTier: brush,
           items: form.items,
@@ -338,6 +370,8 @@ export default function QuoteForm({ presetService }: { presetService?: string })
     const failed = finalUploads.filter((u) => u.status === 'error').length;
 
     const summary = [
+      form.drivewayLength && `Driveway: ${form.drivewayLength}`,
+      form.drivewayProblems.length && `Driveway problems: ${form.drivewayProblems.join(', ')}`,
       terrain && `Terrain: ${terrain}`,
       brush && `Brush: ${brush}`,
       form.items.length && `Other items: ${form.items.join(', ')}`,
@@ -384,6 +418,8 @@ export default function QuoteForm({ presetService }: { presetService?: string })
       const body: Record<string, string> = {
         services: form.services.join(', '),
         approx_size: form.approxSize,
+        driveway_length: form.drivewayLength,
+        driveway_problems: form.drivewayProblems.join(', '),
         terrain_tier: terrain,
         brush_tier: brush,
         other_items: form.items.join(', '),
@@ -450,6 +486,8 @@ export default function QuoteForm({ presetService }: { presetService?: string })
           preferredContact: form.preferredContact,
           services: form.services,
           size: form.approxSize,
+          drivewayLength: form.drivewayLength,
+          drivewayProblems: form.drivewayProblems,
           terrainTier: terrain,
           brushTier: brush,
           items: form.items,
@@ -509,8 +547,8 @@ export default function QuoteForm({ presetService }: { presetService?: string })
           <span className="eyebrow">Free, no-obligation</span>
           <h2 className="text-3xl sm:text-4xl">Get an estimate now</h2>
           <p className="mx-auto mt-3 max-w-xl text-charcoal/75">
-            Show us your land from your phone. Rate the ground and the brush, add a few photos or a quick
-            walk-through video, and we'll get back to you within one business day.
+            Show us your driveway or your land from your phone. Add a few photos or a quick walk-through
+            video, and we'll get back to you within one business day.
           </p>
         </div>
 
@@ -584,9 +622,43 @@ export default function QuoteForm({ presetService }: { presetService?: string })
                   <Chips label="About how much?" options={HAULING_AMOUNTS} value={form.haulAmount} onChange={(v) => update('haulAmount', v)} />
                 </>
               )}
-              {!onlyHauling && (
-                <Chips label="About how big is the area?" options={SIZES} value={form.approxSize} onChange={(v) => update('approxSize', v)} />
+              {!onlyHauling && !onlyDriveway && (
+                <Chips label="About how big is the area to clear?" options={SIZES} value={form.approxSize} onChange={(v) => update('approxSize', v)} />
               )}
+            </div>
+          )}
+
+          {step === 'driveway' && (
+            <div className="space-y-6">
+              <Chips label="About how long is the driveway?" options={DRIVEWAY_LENGTHS} value={form.drivewayLength} onChange={(v) => update('drivewayLength', v)} />
+              <div>
+                <p className="mb-3 text-sm font-semibold text-charcoal">What's going on with it? Pick all that apply.</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {DRIVEWAY_PROBLEMS.map((item) => {
+                    const checked = form.drivewayProblems.includes(item);
+                    return (
+                      <label
+                        key={item}
+                        className={`flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2 text-[15px] transition-colors ${
+                          checked ? 'border-orange bg-orange/5' : 'border-charcoal/15 hover:border-forest/40'
+                        }`}
+                      >
+                        <input type="checkbox" className="h-5 w-5 shrink-0 accent-orange" checked={checked} onChange={() => toggle('drivewayProblems', item)} />
+                        <span className="font-semibold">{item}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+              <UploadBox
+                slot="driveway"
+                title="Photos of the worst spots"
+                hint="Stand back so we can see the whole stretch, then take one close-up of the deepest pothole or washout."
+                uploads={uploads}
+                onAdd={addFiles}
+                onRemove={removeUpload}
+                onRetry={retryUpload}
+              />
             </div>
           )}
 
@@ -705,7 +777,7 @@ export default function QuoteForm({ presetService }: { presetService?: string })
                   className="form-input"
                   value={form.description}
                   onChange={(e) => update('description', e.target.value)}
-                  placeholder="What do you want it to look like when we're done? Building site, pasture, trails, a view? Anything we should know about access, gates or timing?"
+                  placeholder="What do you want it to look like when we're done? A smooth drive with no potholes, a building site, pasture, trails? Anything we should know about access, gates or timing?"
                 />
                 <p className="mt-1 text-xs text-charcoal/55">Tip: tap the microphone on your phone's keyboard to talk instead of type.</p>
               </Field>

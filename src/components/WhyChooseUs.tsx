@@ -1,10 +1,15 @@
-import { FlameKindling, Feather, Phone, FileText, Users } from 'lucide-react';
+import { FlameKindling, Feather, Phone, FileText, Users, Truck } from 'lucide-react';
 
 const REASONS = [
   {
+    icon: Truck,
+    title: 'We fix the cause, not just the holes',
+    blurb: 'We re-shape the drive and fix the drainage before new stone goes down, and haul the stone in our own dump truck.',
+  },
+  {
     icon: FlameKindling,
     title: 'No burn piles or hauling',
-    blurb: 'Forestry mulching grinds it all into mulch right where it stands. Nothing to burn, nothing to truck away.',
+    blurb: 'Forestry mulching grinds brush into mulch right where it stands. Nothing to burn, nothing to truck away.',
   },
   {
     icon: Feather,

@@ -3,13 +3,13 @@ import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PHOTO_BASE } from '@/lib/constants';
 
 const PHOTOS: { name: string; caption: string }[] = [
+  { name: 'work-driveway', caption: 'Gravel driveway re-graded and dressed' },
+  { name: 'work-pines', caption: 'Gravel drive along a wooded hillside' },
+  { name: 'work-farm-clearing', caption: 'Farm drive and fence line cleared' },
   { name: 'work-log-clearing', caption: 'Lot clearing and log decking' },
   { name: 'work-trail-1', caption: 'New trail cut through the woods' },
   { name: 'work-trail-2', caption: 'Mulched trail, ready to walk' },
   { name: 'work-field-mulching', caption: 'Overgrown field mulched down' },
-  { name: 'work-farm-clearing', caption: 'Farm fence line and brush cleared' },
-  { name: 'work-driveway', caption: 'Driveway access cleared' },
-  { name: 'work-pines', caption: 'Pine stand underbrush removed' },
   { name: 'work-hillside', caption: 'Hillside brush clearing' },
 ];
 

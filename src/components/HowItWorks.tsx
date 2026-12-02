@@ -4,7 +4,7 @@ const STEPS = [
   {
     icon: Camera,
     title: 'Send photos or a quick description',
-    blurb: 'Snap a few pics of the overgrowth and tell us roughly how big. No need to be exact.',
+    blurb: 'Snap the worst potholes or washouts, or the land you want cleared, and tell us roughly how long or how big.',
   },
   {
     icon: FileText,
@@ -13,8 +13,8 @@ const STEPS = [
   },
   {
     icon: TreePine,
-    title: 'We show up and clear it',
-    blurb: 'On the scheduled day we bring the Cat and the mulcher and get your land back.',
+    title: 'We show up and fix it',
+    blurb: 'On the scheduled day we bring the Cat, the dozer blade and the stone, and leave you a driveway that lasts.',
   },
 ];
 
@@ -24,7 +24,7 @@ export default function HowItWorks() {
       <div className="container-tight text-center">
         <span className="eyebrow text-orange-light">Simple process</span>
         <h2 className="text-3xl sm:text-4xl">How it works</h2>
-        <p className="mx-auto mt-3 max-w-xl text-white/75">Three steps from overgrown to open.</p>
+        <p className="mx-auto mt-3 max-w-xl text-white/75">Three steps to a driveway that stays fixed.</p>
 
         <ol className="mt-10 grid gap-6 sm:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, blurb }, i) => (

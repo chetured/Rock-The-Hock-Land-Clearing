@@ -106,15 +106,15 @@ export const SITE_SERVICES: LandingPage[] = [
   {
     kind: 'service',
     slug: 'gravel-driveways',
-    navLabel: 'Driveways and grading',
-    service: 'Gravel Driveways & Grading',
+    navLabel: 'New gravel driveways',
+    service: 'New Gravel Driveways & Grading',
     area: 'Logan, OH',
     description:
       'Gravel driveway installation, driveway cut-ins, grading and seed bed prep in Logan, OH and Hocking County. We clear, haul and spread. (614) 379-2170.',
     intro:
       'Plenty of wooded lots around Logan have no way in. We clear the path, shape the base, bring the stone in our own dump truck and spread it with the track loader, so one company handles the whole driveway from trees to gravel. We also re-grade washed-out drives and do finish grading with a 78-inch power rake.',
     serviceType: 'Gravel driveway installation',
-    presetService: 'Driveway cut-ins and gravel driveway construction',
+    presetService: 'New gravel driveways and cut-ins',
     sections: [
       {
         heading: 'Driveway and grading work we do',
@@ -218,15 +218,15 @@ export const SITE_SERVICES: LandingPage[] = [
   {
     kind: 'service',
     slug: 'driveway-repair',
-    navLabel: 'Driveway repair',
-    service: 'Gravel Driveway Repair',
+    navLabel: 'Driveway repair and refresh',
+    service: 'Gravel Driveway Repair & Refresh',
     area: 'Logan, OH',
     description:
-      'Gravel driveway repair in Logan and the Hocking Hills: potholes, washouts, ruts, re-grading, crowning, culverts and new stone. Free estimate: (614) 379-2170.',
+      'Gravel driveway repair and refresh in Logan and the Hocking Hills: potholes, washouts, ruts, re-grading, culverts and fresh stone. Free estimate: (614) 379-2170.',
     intro:
       'Potholes every spring, ruts down both sides, gravel in the ditch after every storm. Most worn-out drives around Logan and the Hocking Hills do not need a rebuild. They need the shape and the drainage fixed, then fresh stone. We do all of it with our own track loader, power rake and dump truck, so one crew handles the repair from start to finish.',
     serviceType: 'Gravel driveway repair',
-    presetService: 'Driveway repair: potholes, washouts and re-grading',
+    presetService: 'Gravel driveway repair and refresh',
     sections: [
       {
         heading: 'Driveway repairs we do',

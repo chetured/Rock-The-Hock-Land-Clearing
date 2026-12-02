@@ -13,7 +13,7 @@ export const CLEARING_SERVICES: LandingPage[] = [
     intro:
       "Rock The Hock clears land in Logan, the Hocking Hills and the counties around them. We own and run a Cat 289D3 compact track loader with a 72-inch forestry mulcher, a brush cutter, a power rake, a dump truck and a tilt trailer, so one local crew can take a piece of ground from overgrown to usable. The owner quotes the job and runs the machine, and every quote is written and itemized.",
     serviceType: 'Land clearing',
-    presetService: 'Lot and homesite clearing',
+    presetService: 'Land and lot clearing',
     sections: [
       {
         heading: 'What land clearing means on a Hocking County property',
@@ -324,7 +324,7 @@ export const CLEARING_SERVICES: LandingPage[] = [
     intro:
       'You bought a wooded lot in Hocking County. Before a house, a cabin, a pole barn or a camper can go on it, somebody has to open it up, get the stumps out where they matter, and give the builder a way in. We do all of that with one machine setup and one crew, from the first tree to the last load of gravel.',
     serviceType: 'Lot clearing',
-    presetService: 'Lot and homesite clearing',
+    presetService: 'Land and lot clearing',
     sections: [
       {
         heading: 'What lot clearing includes',

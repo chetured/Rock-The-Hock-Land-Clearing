@@ -1,12 +1,15 @@
-import { Phone, MessageSquare, CheckCircle2, MapPin, TreePine, FlameKindling, Truck } from 'lucide-react';
-import { BUSINESS, PHOTO_BASE } from '@/lib/constants';
+import { Phone, MessageSquare, CheckCircle2, MapPin, Truck, Wrench } from 'lucide-react';
+import { BUSINESS } from '@/lib/constants';
+import { PHOTOS, PHOTOS_BASE } from '@/lib/photos';
+
+const HERO_PHOTO = `${PHOTOS_BASE}${PHOTOS.drivewayGrading.file}`;
 import { trackEvent } from '@/lib/analytics';
 
 const TRUST = [
   { icon: CheckCircle2, label: 'Free estimates' },
   { icon: MapPin, label: 'Locally owned in Logan, OH' },
-  { icon: TreePine, label: 'Modern Cat equipment' },
-  { icon: FlameKindling, label: 'No burn piles' },
+  { icon: Truck, label: 'Our own dump truck and stone' },
+  { icon: Wrench, label: 'Fixed for good, not patched' },
 ];
 
 function fireCall() {
@@ -23,25 +26,25 @@ export default function Hero() {
         className="absolute inset-0 -z-10 bg-cover bg-center"
         style={{
           backgroundImage:
-            `linear-gradient(rgba(22,39,29,0.82), rgba(22,39,29,0.9)), url('${PHOTO_BASE}hero-mulching.jpg')`,
+            `linear-gradient(rgba(22,39,29,0.78), rgba(22,39,29,0.88)), url('${HERO_PHOTO}')`,
         }}
         aria-hidden="true"
       />
       <img
-        src={`${PHOTO_BASE}hero-mulching.jpg`}
+        src={HERO_PHOTO}
         alt=""
         className="sr-only"
         // React 18 only passes the lowercase attribute through to the DOM.
         {...{ fetchpriority: 'high' }}
       />
       <div className="mx-auto max-w-6xl px-4 py-20 text-center text-white sm:px-6 sm:py-28 lg:px-8 lg:py-32">
-        <span className="eyebrow text-orange-light">Overgrown land? We clear it.</span>
+        <span className="eyebrow text-orange-light">Potholes? Ruts? Washouts? We fix driveways.</span>
         <h1 className="mx-auto max-w-3xl text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
-          Land clearing &amp; forestry mulching in Logan and the Hocking Hills
+          Gravel driveway repair &amp; refresh in Logan and the Hocking Hills
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-white/85 sm:text-xl">
-          Land clearing services, brush removal, driveways and septic installs across Hocking County and southeast Ohio.
-          Free on-site estimates.
+          We re-grade, fix the drainage and lay fresh stone from our own dump truck, so your drive stays fixed. We also
+          build new gravel driveways and do land clearing, forestry mulching and fence line clearing.
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -49,11 +52,11 @@ export default function Hero() {
             Get an estimate now
           </a>
           <a
-            href="#equipment"
+            href="/driveway-repair/"
             className="btn-secondary w-full text-lg sm:w-auto"
           >
-            <Truck className="h-5 w-5" />
-            See our equipment
+            <Wrench className="h-5 w-5" />
+            How we fix driveways
           </a>
           <a
             href={`tel:${BUSINESS.phoneRaw}`}
