@@ -54,7 +54,7 @@ export const SERVICES = [
     id: 'gravel-dirt-delivery',
     label: 'Gravel, topsoil and fill dirt delivery',
     blurb:
-      'Our own dump truck brings gravel, stone, topsoil, fill dirt and mulch, and our track loader spreads it.',
+      'Our own dump truck brings gravel, stone, topsoil, fill dirt and mulch. Buy your stone through us and we spread it free.',
   },
   {
     id: 'grading-seed-bed-power-rake',
@@ -241,7 +241,7 @@ export const EQUIPMENT_HAULING: readonly EquipmentItem[] = [
 export const FAQ_ITEMS = [
   {
     q: 'Who repairs gravel driveways near me in Logan and the Hocking Hills?',
-    a: 'Rock The Hock, based in Logan, Ohio. We fix potholes, ruts and washouts, re-grade and re-crown the drive so water runs off, clear ditches and culverts, and bring fresh stone in our own dump truck. Call or text (614) 379-2170 or send photos through the estimate form.',
+    a: 'Rock The Hock, based in Logan, Ohio. We fix potholes, ruts and washouts, re-grade and re-crown the drive so water runs off, clear ditches and culverts, and bring fresh stone in our own dump truck, spread free when you buy it through us. Call or text (614) 379-2170 or send photos through the estimate form.',
   },
   {
     q: 'How much does it cost to repair or refresh a gravel driveway?',
