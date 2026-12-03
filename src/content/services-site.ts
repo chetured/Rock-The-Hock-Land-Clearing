@@ -112,7 +112,7 @@ export const SITE_SERVICES: LandingPage[] = [
     description:
       'Gravel driveway installation, driveway cut-ins, grading and seed bed prep in Logan, OH and Hocking County. We clear, haul and spread. (614) 379-2170.',
     intro:
-      'Plenty of wooded lots around Logan have no way in. We clear the path, shape the base, bring the stone in our own dump truck and spread it with the track loader, so one company handles the whole driveway from trees to gravel. We also re-grade washed-out drives and do finish grading with a 78-inch power rake.',
+      'Plenty of wooded lots around Logan have no way in. We clear the path, shape the base, bring the stone in our own dump truck and spread it free when you buy it through us, so one company handles the whole driveway from trees to gravel. We also re-grade washed-out drives and do finish grading with a 78-inch power rake.',
     serviceType: 'Gravel driveway installation',
     presetService: 'New gravel driveways and cut-ins',
     sections: [
@@ -236,7 +236,7 @@ export const SITE_SERVICES: LandingPage[] = [
           'Washed-out driveway repair on hills and creek crossings',
           'Re-grading and re-crowning so water runs off the side, not down the middle',
           'Power-rake re-dressing: pull stone back from the edges and level the surface',
-          'New top stone delivered in our own dump truck and spread with the loader',
+          'New top stone delivered in our own dump truck, spread free when you buy the stone through us',
           'Ditch cleanout, water bars and culvert replacement',
           'Soft spots dug out and rebuilt with base stone and fabric',
           'Widening, turnarounds and parking pads added to an existing drive',
@@ -284,7 +284,11 @@ export const SITE_SERVICES: LandingPage[] = [
       },
       {
         q: 'Do you bring the gravel?',
-        a: 'Yes. We haul crushed limestone and base stone from local quarries in our own International 4700 dump truck and spread it with the track loader, so there is no separate trucking company to schedule.',
+        a: 'Yes. We haul crushed limestone and base stone from local quarries in our own International 4700 dump truck, so there is no separate trucking company to schedule. When you buy the stone through us, spreading it is free: the truck tailgate-spreads it down the drive as it unloads.',
+      },
+      {
+        q: 'Do you charge to spread the stone?',
+        a: 'No. If you buy your stone through us, we spread it for free with our dump truck as we unload. If you want the drive re-graded, crowned or shaped with the track loader, that is part of the written repair quote.',
       },
       {
         q: 'How soon can you come out?',
@@ -436,7 +440,7 @@ export const SITE_SERVICES: LandingPage[] = [
       {
         heading: 'Gravel and stone delivery',
         paragraphs: [
-          'Driveway stone, crushed limestone, base stone and other common aggregates from local quarries, dropped where you want it. Tell us what it is for and we will suggest the right stone. Tailgate spreading puts a thin layer down the length of a drive as we dump, and the track loader can spread and shape it if you want a finished surface.',
+          'Driveway stone, crushed limestone, base stone and other common aggregates from local quarries, dropped where you want it. Tell us what it is for and we will suggest the right stone. When you buy the stone through us, tailgate spreading is free: the truck lays an even layer down the length of your drive as it unloads. The track loader can also spread and shape it if you want a finished surface.',
         ],
       },
       {
@@ -519,7 +523,7 @@ export const SITE_SERVICES: LandingPage[] = [
       },
       {
         q: 'Can you spread the gravel too?',
-        a: 'Yes. The dump truck can tailgate-spread as it unloads, and the track loader can spread and shape it for a finished drive.',
+        a: 'Yes, and it is free when you buy the stone through us. The dump truck tailgate-spreads it down the drive as it unloads. If you want it shaped and graded for a finished drive, the track loader can do that too.',
       },
       {
         q: 'Do you haul away brush and stumps?',

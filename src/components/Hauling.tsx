@@ -25,7 +25,7 @@ export default function Hauling() {
           <h2 className="text-3xl sm:text-4xl">Hauling and dump truck service</h2>
           <p className="mx-auto mt-3 max-w-2xl text-charcoal/75">
             We run our own dump truck, flatbed and tilt trailer, so we can bring in the stone, haul
-            off the debris and move the machine without waiting on anyone else.
+            off the debris and move the machine without waiting on anyone else. Buy your stone through us and we spread it free.
           </p>
         </div>
 

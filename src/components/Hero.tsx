@@ -8,7 +8,7 @@ import { trackEvent } from '@/lib/analytics';
 const TRUST = [
   { icon: CheckCircle2, label: 'Free estimates' },
   { icon: MapPin, label: 'Locally owned in Logan, OH' },
-  { icon: Truck, label: 'Our own dump truck and stone' },
+  { icon: Truck, label: 'Free stone spreading with our dump truck' },
   { icon: Wrench, label: 'Fixed for good, not patched' },
 ];
 
@@ -43,7 +43,7 @@ export default function Hero() {
           Gravel driveway repair &amp; refresh in Logan and the Hocking Hills
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-white/85 sm:text-xl">
-          We re-grade, fix the drainage and lay fresh stone from our own dump truck, so your drive stays fixed. We also
+          We re-grade, fix the drainage and lay fresh stone from our own dump truck, so your drive stays fixed. Buy your stone through us and we spread it free. We also
           build new gravel driveways and do land clearing, forestry mulching and fence line clearing.
         </p>
 
