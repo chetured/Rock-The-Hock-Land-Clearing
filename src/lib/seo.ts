@@ -27,11 +27,41 @@ function faqSchema(faqs: readonly Faq[]) {
   };
 }
 
-export const ROUTES: string[] = ['/', ...ALL_PAGES.map(pageUrl)];
+export const ROUTES: string[] = ['/', '/before-and-after/', ...ALL_PAGES.map(pageUrl)];
 // Prerendered too, but left out of the sitemap and llms.txt.
-export const EXTRA_ROUTES: string[] = ['/pay/', '/pay/admin/'];
+export const EXTRA_ROUTES: string[] = ['/pay/', '/pay/admin/', '/jobs/admin/', '/ticket/'];
 
 export function headFor(path: string): Head {
+  if (path.startsWith('/jobs/admin') || path.startsWith('/ticket')) {
+    return {
+      path,
+      title: path.startsWith('/ticket') ? 'Job ticket | Rock The Hock' : 'Jobs tracker | Rock The Hock',
+      description: 'Rock The Hock crew job tickets.',
+      canonical: `${SITE}${path}`,
+      image: `${SITE}${PHOTOS_BASE}${SHARE_PHOTO.file}`,
+      jsonLd: [],
+    };
+  }
+  if (path === '/before-and-after/') {
+    return {
+      path,
+      title: 'Before & After Photos: Driveway Repair and Land Clearing in Logan, OH | Rock The Hock',
+      description:
+        'Before and after photos of real Rock The Hock jobs: gravel driveway repair, drainage fixes, land clearing and forestry mulching in Logan and the Hocking Hills. Free estimates: (614) 379-2170.',
+      canonical: `${SITE}${path}`,
+      image: `${SITE}${PHOTOS_BASE}${SHARE_PHOTO.file}`,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 2, name: 'Before & after', item: `${SITE}${path}` },
+          ],
+        },
+      ],
+    };
+  }
   if (path.startsWith('/pay/')) {
     const admin = path.startsWith('/pay/admin');
     return {
