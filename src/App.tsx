@@ -15,6 +15,10 @@ import Footer from '@/components/Footer';
 import LandingPage from '@/components/LandingPage';
 import PayPage from '@/components/PayPage';
 import PayAdmin from '@/components/PayAdmin';
+import JobsAdmin from '@/components/JobsAdmin';
+import CrewTicket from '@/components/CrewTicket';
+import BeforeAfterPage from '@/components/BeforeAfterPage';
+import BeforeAfterGallery from '@/components/BeforeAfterGallery';
 import { findPage } from '@/lib/pages';
 
 export default function App({ path = '/' }: { path?: string }) {
@@ -42,6 +46,9 @@ export default function App({ path = '/' }: { path?: string }) {
   const clean = path.replace(/\/+$/, '');
   if (clean === '/pay/admin') return <PayAdmin />;
   if (clean === '/pay') return <PayPage />;
+  if (clean === '/jobs/admin') return <JobsAdmin />;
+  if (clean === '/ticket') return <CrewTicket />;
+  if (clean === '/before-and-after') return <BeforeAfterPage />;
 
   if (page) {
     return (
@@ -61,6 +68,7 @@ export default function App({ path = '/' }: { path?: string }) {
         <Services />
         <Equipment />
         <Hauling />
+        <BeforeAfterGallery hideEmpty limit={3} showAllLink bg="bg-white" />
         <Gallery />
         <WhyChooseUs />
         <ServiceArea />

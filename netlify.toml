@@ -40,6 +40,19 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# Jobs tracker and crew tickets: private, never cached or indexed.
+[[headers]]
+  for = "/jobs/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/ticket/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+
 [[headers]]
   for = "/assets/*"
   [headers.values]

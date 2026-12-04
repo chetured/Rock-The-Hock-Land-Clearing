@@ -4,6 +4,7 @@ import { LOCATION_PAGES, SERVICE_PAGES, pageUrl } from '@/lib/pages';
 
 const QUICK = [
   { label: 'Home', href: '/' },
+  { label: 'Before & after photos', href: '/before-and-after/' },
   { label: 'Hauling', href: '/#hauling' },
   { label: 'Our equipment', href: '/#equipment' },
   { label: 'FAQ', href: '/#faq' },
