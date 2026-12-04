@@ -2,7 +2,7 @@
 // phone video goes through no matter how big it is. Photos are shrunk on the
 // phone first so they send fast on a weak signal.
 
-export type UploadSlot = 'driveway' | 'terrain' | 'brush' | 'items' | 'walkthrough';
+export type UploadSlot = 'driveway' | 'terrain' | 'brush' | 'items' | 'walkthrough' | 'job';
 
 export type UploadItem = {
   key: string;
