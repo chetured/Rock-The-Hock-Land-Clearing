@@ -8,6 +8,7 @@ const QUICK = [
   { label: 'Our equipment', href: '/#equipment' },
   { label: 'FAQ', href: '/#faq' },
   { label: 'Get an estimate now', href: '#quote' },
+  { label: 'Pay for a job', href: '/pay/' },
 ];
 
 export default function Footer() {

@@ -30,6 +30,16 @@
   to = "/"
   status = 301
 
+# Payment pages: never cached, admin page never indexed.
+[[headers]]
+  for = "/pay/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/pay/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 [[headers]]
   for = "/assets/*"
   [headers.values]
