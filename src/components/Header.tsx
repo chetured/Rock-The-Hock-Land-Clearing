@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, X, Phone, MessageSquare, TreePine } from 'lucide-react';
+import { Menu, X, Phone, MessageSquare, TreePine, CreditCard } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
 import { trackEvent } from '@/lib/analytics';
 
@@ -44,7 +44,7 @@ export default function Header() {
             </span>
           </a>
 
-          <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-6 lg:flex xl:gap-9">
+          <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-4 lg:flex xl:gap-6">
             {NAV.map((item) => (
               <a
                 key={item.href}
@@ -61,13 +61,19 @@ export default function Header() {
               href={`tel:${BUSINESS.phoneRaw}`}
               onClick={fireCall}
               aria-label={`Call ${BUSINESS.phone}`}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border-2 border-white/40 px-3 py-2 text-sm font-bold tracking-wide text-white transition-colors hover:border-white hover:bg-white/10 xl:px-4"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border-2 border-white/40 px-3 py-2 text-sm font-bold tracking-wide text-white transition-colors hover:border-white hover:bg-white/10 2xl:px-4"
             >
               <Phone className="h-4 w-4" />
-              <span className="lg:hidden xl:inline">{BUSINESS.phone}</span>
+              <span className="lg:hidden 2xl:inline">{BUSINESS.phone}</span>
             </a>
             <a href="#quote" className="btn-primary whitespace-nowrap !px-5 !py-2.5 !text-sm">
               Get an estimate now
+            </a>
+            <a
+              href="/pay/"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-white px-4 py-2.5 text-sm font-bold uppercase tracking-wide text-forest transition-colors hover:bg-cream"
+            >
+              <CreditCard className="h-4 w-4" /> Pay
             </a>
           </div>
 
@@ -112,12 +118,18 @@ export default function Header() {
                 Get an estimate now
               </a>
             </div>
+            <a
+              href="/pay/"
+              className="mt-3 flex items-center justify-center gap-2 rounded-md bg-white px-4 py-3 text-sm font-bold uppercase tracking-wide text-forest"
+            >
+              <CreditCard className="h-4 w-4" /> Pay for your job
+            </a>
           </nav>
         )}
       </header>
 
       {/* Mobile sticky bottom bar — always visible on phones */}
-      <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-white/10 bg-forest text-white shadow-[0_-4px_12px_rgba(0,0,0,0.2)] md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-4 border-t border-white/10 bg-forest text-white shadow-[0_-4px_12px_rgba(0,0,0,0.2)] md:hidden">
         <a
           href={`tel:${BUSINESS.phoneRaw}`}
           onClick={fireCall}
@@ -136,6 +148,12 @@ export default function Header() {
           className="flex flex-col items-center gap-1 bg-orange py-2.5 text-xs font-bold uppercase tracking-wide"
         >
           <TreePine className="h-5 w-5" /> Estimate
+        </a>
+        <a
+          href="/pay/"
+          className="flex flex-col items-center gap-1 bg-white py-2.5 text-xs font-bold uppercase tracking-wide text-forest"
+        >
+          <CreditCard className="h-5 w-5" /> Pay
         </a>
       </div>
     </>
