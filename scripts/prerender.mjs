@@ -4,7 +4,7 @@
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 
 const dist = new URL('../dist/', import.meta.url);
-const { render, ROUTES, headFor, sitemapXml, llmsTxt } = await import('../dist-ssr/entry-server.js');
+const { render, ROUTES, EXTRA_ROUTES, headFor, sitemapXml, llmsTxt } = await import('../dist-ssr/entry-server.js');
 
 const template = await readFile(new URL('index.html', dist), 'utf8');
 const marker = '<div id="root"></div>';
@@ -17,7 +17,7 @@ function swap(html, re, value, label) {
   return html.replace(re, value);
 }
 
-for (const route of ROUTES) {
+for (const route of [...ROUTES, ...EXTRA_ROUTES]) {
   const head = headFor(route);
   let html = template;
   html = swap(html, /<title>[^<]*<\/title>/, `<title>${esc(head.title)}</title>`, 'title');
@@ -43,5 +43,6 @@ for (const route of ROUTES) {
 }
 await writeFile(new URL('sitemap.xml', dist), sitemapXml(new Date().toISOString().slice(0, 10)));
 await writeFile(new URL('llms.txt', dist), llmsTxt());
+// (EXTRA_ROUTES such as /pay/ are not listed in the sitemap.)
 console.log(`prerender: wrote sitemap.xml and llms.txt (${ROUTES.length} URLs)`);
 await rm(new URL('../dist-ssr', import.meta.url), { recursive: true, force: true });

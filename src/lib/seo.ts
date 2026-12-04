@@ -28,8 +28,22 @@ function faqSchema(faqs: readonly Faq[]) {
 }
 
 export const ROUTES: string[] = ['/', ...ALL_PAGES.map(pageUrl)];
+// Prerendered too, but left out of the sitemap and llms.txt.
+export const EXTRA_ROUTES: string[] = ['/pay/', '/pay/admin/'];
 
 export function headFor(path: string): Head {
+  if (path.startsWith('/pay/')) {
+    const admin = path.startsWith('/pay/admin');
+    return {
+      path,
+      title: admin ? 'Job payments admin | Rock The Hock' : 'Pay for your job | Rock The Hock',
+      description:
+        'Rock The Hock customers: pay your job deposit or balance online with your job number. Secure checkout by Stripe. Questions: (614) 379-2170.',
+      canonical: `${SITE}${path}`,
+      image: `${SITE}${PHOTOS_BASE}${SHARE_PHOTO.file}`,
+      jsonLd: [],
+    };
+  }
   const page = findPage(path);
   if (!page) {
     return {

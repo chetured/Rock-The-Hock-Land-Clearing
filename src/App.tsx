@@ -13,6 +13,8 @@ import FAQ from '@/components/FAQ';
 import FinalCTA from '@/components/FinalCTA';
 import Footer from '@/components/Footer';
 import LandingPage from '@/components/LandingPage';
+import PayPage from '@/components/PayPage';
+import PayAdmin from '@/components/PayAdmin';
 import { findPage } from '@/lib/pages';
 
 export default function App({ path = '/' }: { path?: string }) {
@@ -36,6 +38,10 @@ export default function App({ path = '/' }: { path?: string }) {
       if (label) handleServiceSelect(label);
     }
   }
+
+  const clean = path.replace(/\/+$/, '');
+  if (clean === '/pay/admin') return <PayAdmin />;
+  if (clean === '/pay') return <PayPage />;
 
   if (page) {
     return (
