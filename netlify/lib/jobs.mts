@@ -43,7 +43,7 @@ const SEED_JOBS: Job[] = [
     quoteNumber: 'RTH-261130-01',
     title: 'Driveway drain and gravel repair',
     description: 'Driveway drain line, catch basin and gravel repair per proposal RTH-261130-01.',
-    total: 1950,
+    total: 2350,
     depositPercent: 50,
     paid: 0,
     status: 'open',
