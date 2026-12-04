@@ -37,6 +37,7 @@ export type Job = {
 
 // The first job, loaded the first time the store is empty. No names or
 // addresses here: this repository is public.
+const SEED_VERSION = 2;
 const SEED_JOBS: Job[] = [
   {
     jobNumber: '1001-RMDR',
@@ -63,11 +64,14 @@ async function seed() {
   if (seeded) return;
   seeded = true;
   const s = store();
-  if ((await s.get('seeded')) !== null) return;
+  // Bump SEED_VERSION when a seed job changes; unpaid seed jobs are then refreshed once.
+  const flag = `seeded/v${SEED_VERSION}`;
+  if ((await s.get(flag)) !== null) return;
   for (const j of SEED_JOBS) {
-    if ((await s.get(`jobs/${j.jobNumber}`)) === null) await s.setJSON(`jobs/${j.jobNumber}`, j);
+    const prev = (await s.get(`jobs/${j.jobNumber}`, { type: 'json' })) as Job | null;
+    if (!prev || !(prev.paid > 0)) await s.setJSON(`jobs/${j.jobNumber}`, j);
   }
-  await s.set('seeded', new Date().toISOString());
+  await s.set(flag, new Date().toISOString());
 }
 
 export async function getJob(jobNumber: string): Promise<Job | null> {
