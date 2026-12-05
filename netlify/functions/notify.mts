@@ -21,6 +21,7 @@
 //   CONFIRM_FROM          optional, defaults to "Rock The Hock <info@rthllc.com>"
 import { getStore } from '@netlify/blobs';
 import type { Config, Context } from '@netlify/functions';
+import { newLeadId, saveLead } from '../lib/office.mts';
 
 const RTH_LEADS_DB = 'b4cf92dc7128447c842b62f4542e70bd';
 const MAX_PER_HOUR = 6; // per visitor, so a bot can't run up the text bill
@@ -259,6 +260,42 @@ async function sendConfirmation(lead: Lead): Promise<string> {
   return 'ok';
 }
 
+// 4. Keeps the request in the office inbox (www.rthllc.com/office/), Blobs store "rth-jobs".
+async function saveToOffice(lead: Lead, received: Date): Promise<string> {
+  const details = [
+    lead.preferredContact ? `Preferred contact: ${lead.preferredContact}` : '',
+    lead.size ? `Size: ${lead.size}` : '',
+    lead.drivewayLength ? `Driveway length: ${lead.drivewayLength}` : '',
+    lead.drivewayProblems?.length ? `Driveway problems: ${lead.drivewayProblems.join(', ')}` : '',
+    lead.items?.length ? `Items: ${lead.items.join(', ')}` : '',
+    lead.hauling ? `Hauling: ${lead.hauling}` : '',
+    lead.access ? `Access: ${lead.access}` : '',
+    lead.howSoon ? `How soon: ${lead.howSoon}` : '',
+    lead.referral ? `Heard about us: ${lead.referral}` : '',
+    lead.description ? `Notes: ${lead.description}` : '',
+    lead.earthUrl ? `Google Earth: ${lead.earthUrl}` : '',
+    lead.fileCount ? `Photos/videos: ${lead.fileCount}` : '',
+  ].filter(Boolean);
+  await saveLead({
+    id: newLeadId(received),
+    received: received.toISOString(),
+    source: 'Website',
+    name: lead.name || '',
+    phone: lead.phone || '',
+    email: lead.email || '',
+    address: lead.address || '',
+    town: lead.town || '',
+    services: lead.services ?? [],
+    details: details.join('\n'),
+    mapsUrl: lead.mapsUrl || '',
+    filesPage: lead.filesPage || '',
+    terrainTier: lead.terrainTier || '',
+    brushTier: lead.brushTier || '',
+    status: 'new',
+  });
+  return 'ok';
+}
+
 // A few alerts per visitor per hour is plenty for a real customer.
 async function overLimit(context: Context): Promise<boolean> {
   try {
@@ -294,12 +331,13 @@ export default async (req: Request, context: Context) => {
   if (await overLimit(context)) return json({ error: 'Too many requests' }, 429);
 
   const received = new Date();
-  const [notion, sms, confirm] = await Promise.all([
+  const [notion, sms, confirm, office] = await Promise.all([
     addToNotion(lead, received).catch((e) => (console.error('Notion error', e), 'failed')),
     sendTexts(lead).catch((e) => (console.error('Text error', e), 'failed')),
     sendConfirmation(lead).catch((e) => (console.error('Confirmation email error', e), 'failed')),
+    saveToOffice(lead, received).catch((e) => (console.error('Office inbox error', e), 'failed')),
   ]);
-  return json({ notion, sms, confirm });
+  return json({ notion, sms, confirm, office });
 };
 
 export const config: Config = { path: '/api/notify' };

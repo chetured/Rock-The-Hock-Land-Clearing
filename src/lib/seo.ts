@@ -29,9 +29,19 @@ function faqSchema(faqs: readonly Faq[]) {
 
 export const ROUTES: string[] = ['/', '/before-and-after/', ...ALL_PAGES.map(pageUrl)];
 // Prerendered too, but left out of the sitemap and llms.txt.
-export const EXTRA_ROUTES: string[] = ['/pay/', '/pay/admin/', '/jobs/admin/', '/ticket/', '/sign/'];
+export const EXTRA_ROUTES: string[] = ['/office/', '/pay/', '/pay/admin/', '/jobs/admin/', '/ticket/', '/sign/'];
 
 export function headFor(path: string): Head {
+  if (path.startsWith('/office')) {
+    return {
+      path,
+      title: 'Office | Rock The Hock',
+      description: 'Rock The Hock office.',
+      canonical: `${SITE}${path}`,
+      image: `${SITE}${PHOTOS_BASE}${SHARE_PHOTO.file}`,
+      jsonLd: [],
+    };
+  }
   if (path.startsWith('/jobs/admin') || path.startsWith('/ticket')) {
     return {
       path,
