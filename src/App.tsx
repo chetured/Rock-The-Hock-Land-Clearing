@@ -13,6 +13,7 @@ import FAQ from '@/components/FAQ';
 import FinalCTA from '@/components/FinalCTA';
 import Footer from '@/components/Footer';
 import LandingPage from '@/components/LandingPage';
+import SignPage from '@/components/SignPage';
 import PayPage from '@/components/PayPage';
 import PayAdmin from '@/components/PayAdmin';
 import JobsAdmin from '@/components/JobsAdmin';
@@ -46,6 +47,7 @@ export default function App({ path = '/' }: { path?: string }) {
   const clean = path.replace(/\/+$/, '');
   if (clean === '/pay/admin') return <PayAdmin />;
   if (clean === '/pay') return <PayPage />;
+  if (clean === '/sign') return <SignPage />;
   if (clean === '/jobs/admin') return <JobsAdmin />;
   if (clean === '/ticket') return <CrewTicket />;
   if (clean === '/before-and-after') return <BeforeAfterPage />;

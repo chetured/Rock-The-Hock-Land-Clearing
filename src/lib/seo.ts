@@ -29,7 +29,7 @@ function faqSchema(faqs: readonly Faq[]) {
 
 export const ROUTES: string[] = ['/', '/before-and-after/', ...ALL_PAGES.map(pageUrl)];
 // Prerendered too, but left out of the sitemap and llms.txt.
-export const EXTRA_ROUTES: string[] = ['/pay/', '/pay/admin/', '/jobs/admin/', '/ticket/'];
+export const EXTRA_ROUTES: string[] = ['/pay/', '/pay/admin/', '/jobs/admin/', '/ticket/', '/sign/'];
 
 export function headFor(path: string): Head {
   if (path.startsWith('/jobs/admin') || path.startsWith('/ticket')) {
@@ -60,6 +60,16 @@ export function headFor(path: string): Head {
           ],
         },
       ],
+    };
+  }
+  if (path.startsWith('/sign')) {
+    return {
+      path,
+      title: 'Review and sign your proposal | Rock The Hock',
+      description: 'Rock The Hock customers: read and sign your proposal online. Questions: (614) 379-2170.',
+      canonical: `${SITE}${path}`,
+      image: `${SITE}${PHOTOS_BASE}${SHARE_PHOTO.file}`,
+      jsonLd: [],
     };
   }
   if (path.startsWith('/pay/')) {

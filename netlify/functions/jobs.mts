@@ -51,6 +51,9 @@ export default async (req: Request) => {
   if (req.method === 'DELETE') {
     const n = normJobNumber(url.searchParams.get('job'));
     if (!n) return json({ error: 'Which job?' }, 400);
+    const gone = await getJob(n);
+    if (gone?.proposal) await store().delete(`signtoken/${gone.proposal.token}`);
+    // Signed copies and signature records stay in storage for the files.
     await store().delete(`jobs/${n}`);
     return json({ ok: true });
   }
@@ -151,6 +154,9 @@ export default async (req: Request) => {
     created: prev?.created ?? now,
     updated: now,
     payments: prev?.payments ?? [],
+    proposal: prev?.proposal,
+    signature: prev?.signature,
+    voidedSignatures: prev?.voidedSignatures,
   };
   await saveJob(job);
   return json({ job });
