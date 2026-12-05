@@ -10,6 +10,7 @@
 // Then copy the endpoint's "Signing secret" into Netlify as STRIPE_WEBHOOK_SECRET.
 // Optional: PAY_ALERT_TO = email address(es) for payment alerts (uses RESEND_API_KEY).
 import type { Config } from '@netlify/functions';
+import { stripe } from '../lib/stripe.mts';
 import { alertEmail, balance, getJob, json, round2, saveJob, store, usd } from '../lib/jobs.mts';
 
 const TOLERANCE_SECONDS = 300;
@@ -141,7 +142,7 @@ function fromSession(session: Session): Incoming | null {
   };
 }
 
-function fromInvoice(inv: Invoice): Incoming | null {
+async function fromInvoice(inv: Invoice): Promise<Incoming | null> {
   const m = inv.metadata ?? {};
   if (!m.job_number) return null; // not one of our job invoices
   return {
@@ -155,8 +156,21 @@ function fromInvoice(inv: Invoice): Incoming | null {
     email: inv.customer_email || '',
     phone: inv.customer_phone || '',
     method: `Stripe invoice ${inv.number ?? ''}`.trim(),
-    paymentIntent: inv.payment_intent,
+    paymentIntent: inv.payment_intent || (await invoiceIntent(inv.id)),
   };
+}
+
+// Newer Stripe API versions (basil and later) list an invoice's payments separately
+// instead of putting payment_intent on the invoice. Refunds are matched by it.
+async function invoiceIntent(invoiceId: string): Promise<string | undefined> {
+  try {
+    const r = await stripe(`invoice_payments?invoice=${encodeURIComponent(invoiceId)}&limit=10`, 'GET');
+    const paid = (r.data ?? []).find((p: { status?: string }) => p.status === 'paid') ?? r.data?.[0];
+    return paid?.payment?.payment_intent || undefined;
+  } catch (err) {
+    console.error('Could not look up invoice payment', err);
+    return undefined;
+  }
 }
 
 // A refund in Stripe puts the refunded amount back on the job's balance.
@@ -200,7 +214,7 @@ export default async (req: Request) => {
     const p = fromSession(event.data.object as Session);
     result = p ? await recordPayment(p) : 'not paid yet';
   } else if (event.type === 'invoice.paid') {
-    const p = fromInvoice(event.data.object as Invoice);
+    const p = await fromInvoice(event.data.object as Invoice);
     result = p ? await recordPayment(p) : 'not a job invoice';
   } else if (event.type === 'charge.refunded') {
     result = await applyRefund(event.data.object as Charge);
