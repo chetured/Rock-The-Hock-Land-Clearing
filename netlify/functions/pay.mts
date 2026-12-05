@@ -24,7 +24,7 @@ import {
   str,
   type Customer,
 } from '../lib/jobs.mts';
-import { STATEMENT_SUFFIX, cents, stripe } from '../lib/stripe.mts';
+import { FORM_API_VERSION, STATEMENT_SUFFIX, cents, stripe } from '../lib/stripe.mts';
 
 const MAX_LOOKUPS_PER_HOUR = 15;
 const SITE = 'https://www.rthllc.com';
@@ -149,22 +149,49 @@ export default async (req: Request, context: Context) => {
         },
       };
     }
-    try {
-      const session = await stripe('checkout/sessions', 'POST', {
-        mode: 'payment',
-        line_items: lineItems,
-        customer_email: customer.email,
-        client_reference_id: job.jobNumber,
+    // With STRIPE_PUBLISHABLE_KEY set, the card form is embedded on /pay/ (Checkout
+    // Studio settings, ui_mode "form"). Without it, fall back to Stripe's hosted page.
+    const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
+    const returnUrl = `${SITE}/pay/?paid=1&session_id={CHECKOUT_SESSION_ID}`;
+    const shared = {
+      mode: 'payment',
+      line_items: lineItems,
+      customer_email: customer.email,
+      client_reference_id: job.jobNumber,
+      metadata: meta,
+      payment_intent_data: {
+        statement_descriptor_suffix: STATEMENT_SUFFIX,
+        description: `Rock The Hock job ${job.jobNumber} (quote ${job.quoteNumber}) - ${option.label}`.slice(0, 1000),
         metadata: meta,
-        payment_intent_data: {
-          statement_descriptor_suffix: STATEMENT_SUFFIX,
-          description: `Rock The Hock job ${job.jobNumber} (quote ${job.quoteNumber}) - ${option.label}`.slice(0, 1000),
-          metadata: meta,
-        },
-        // When a card fee is charged, keep it to cards; otherwise Stripe shows every
-        // method turned on in the Stripe dashboard (cards, bank account, wallets).
-        ...(fee > 0 ? { payment_method_types: { 0: 'card' } } : {}),
-        success_url: `${SITE}/pay/?paid=1&session_id={CHECKOUT_SESSION_ID}`,
+      },
+      // When a card fee is charged, keep it to cards; otherwise Stripe shows every
+      // method turned on in the Stripe dashboard (cards, bank account, wallets).
+      ...(fee > 0 ? { payment_method_types: { 0: 'card' } } : {}),
+    };
+    try {
+      if (publishableKey) {
+        const session = await stripe(
+          'checkout/sessions',
+          'POST',
+          {
+            ...shared,
+            ui_mode: 'form',
+            billing_address_collection: 'auto',
+            phone_number_collection: { enabled: false },
+            automatic_tax: { enabled: false },
+            submit_type: 'auto',
+            integration_identifier: 'custom_embedded_web_0001',
+            return_url: returnUrl,
+          },
+          undefined,
+          FORM_API_VERSION,
+        );
+        await rememberJob(customer, job.jobNumber);
+        return json({ client_secret: session.client_secret, publishable_key: publishableKey });
+      }
+      const session = await stripe('checkout/sessions', 'POST', {
+        ...shared,
+        success_url: returnUrl,
         cancel_url: `${SITE}/pay/?job=${encodeURIComponent(job.jobNumber)}`,
       });
       await rememberJob(customer, job.jobNumber);

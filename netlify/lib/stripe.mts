@@ -17,6 +17,7 @@ export async function stripe(
   method: 'GET' | 'POST',
   body?: Record<string, unknown>,
   idempotencyKey?: string,
+  version?: string,
 ) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) throw new Error('STRIPE_SECRET_KEY is not set');
@@ -25,6 +26,7 @@ export async function stripe(
     'content-type': 'application/x-www-form-urlencoded',
   };
   if (idempotencyKey) headers['idempotency-key'] = idempotencyKey;
+  if (version) headers['stripe-version'] = version;
   const res = await fetch(`https://api.stripe.com/v1/${path}`, {
     method,
     headers,
@@ -34,6 +36,9 @@ export async function stripe(
   if (!res.ok) throw new Error(`Stripe ${res.status}: ${data?.error?.message ?? 'error'}`);
   return data;
 }
+
+// The embedded payment form (Checkout ui_mode "form") needs the Dahlia API or later.
+export const FORM_API_VERSION = '2026-03-25.dahlia';
 
 export const cents = (dollars: number) => Math.round(dollars * 100);
 

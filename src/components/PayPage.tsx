@@ -24,6 +24,42 @@ const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits
 const input =
   'mt-1 w-full rounded-md border border-charcoal/20 bg-white px-3 py-3 text-base text-charcoal focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange/30';
 
+// Embedded Stripe payment form (Checkout Studio, ui_mode "form"). Stripe.js must be
+// loaded from js.stripe.com (never bundled), so it is added to <head> on demand.
+const STRIPE_JS = 'https://js.stripe.com/dahlia/stripe.js';
+const APPEARANCE = {
+  theme: 'stripe',
+  labels: 'auto',
+  inputs: 'spaced',
+  variables: {
+    borderRadius: '4px',
+    colorBackground: '#ffffff',
+    colorDanger: '#df1b41',
+    colorPrimary: '#0570de',
+    colorSuccess: '#00c853',
+    colorText: '#30313d',
+    fontFamily: 'default',
+    fontSizeBase: '16px',
+    spacingUnit: '4px',
+  },
+};
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+function loadStripeJs(): Promise<any> {
+  const w = window as any;
+  if (w.Stripe) return Promise.resolve(w.Stripe);
+  return new Promise((resolve, reject) => {
+    let script = document.querySelector<HTMLScriptElement>(`script[src="${STRIPE_JS}"]`);
+    if (!script) {
+      script = document.createElement('script');
+      script.src = STRIPE_JS;
+      document.head.appendChild(script);
+    }
+    script.addEventListener('load', () => (w.Stripe ? resolve(w.Stripe) : reject(new Error('Stripe did not load'))));
+    script.addEventListener('error', () => reject(new Error('Could not load the secure payment form.')));
+  });
+}
+
 async function post<T>(op: string, body: unknown): Promise<T> {
   const res = await fetch(`/api/pay?op=${op}`, {
     method: 'POST',
@@ -48,6 +84,54 @@ export default function PayPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [paid, setPaid] = useState<{ amount: number; jobNumber: string } | null | 'checking'>(null);
+  const [payForm, setPayForm] = useState<{ clientSecret: string; publishableKey: string } | null>(null);
+  const [formReady, setFormReady] = useState(false);
+
+  // Mount the embedded Stripe form once a checkout session is created.
+  useEffect(() => {
+    if (!payForm) return;
+    let cancelled = false;
+    let form: any;
+    setFormReady(false);
+    (async () => {
+      try {
+        const Stripe = await loadStripeJs();
+        if (cancelled) return;
+        const stripe = Stripe(payForm.publishableKey);
+        const checkout = stripe.initCheckoutFormSdk({ clientSecret: Promise.resolve(payForm.clientSecret), appearance: APPEARANCE });
+        form = checkout.createForm({ layout: 'expanded' });
+        form.mount('#checkout-form');
+        const loadActionsResult = await checkout.loadActions();
+        if (cancelled) return;
+        if (loadActionsResult.type === 'success') {
+          setFormReady(true);
+          form.on('confirm', async (event: unknown) => {
+            setError('');
+            try {
+              // On success Stripe sends the customer to /pay/?paid=1&session_id=...
+              const result = await loadActionsResult.actions.confirm({ formConfirmEvent: event });
+              if (result?.type === 'error') setError(result.error?.message || 'The payment did not go through.');
+            } catch (error) {
+              console.error('Payment confirmation error:', error);
+              setError('The payment did not go through. Please try again or call us.');
+            }
+          });
+        } else {
+          setError('Could not load the secure payment form. Please call us.');
+        }
+      } catch (err) {
+        if (!cancelled) setError((err as Error).message);
+      }
+    })();
+    return () => {
+      cancelled = true;
+      try {
+        form?.unmount?.();
+      } catch {
+        /* ignore */
+      }
+    };
+  }, [payForm]);
 
   // Remember the registration on this device, pick up ?job= and the Stripe return.
   useEffect(() => {
@@ -116,8 +200,19 @@ export default function PayPage() {
     setError('');
     setBusy(true);
     try {
-      const { url } = await post<{ url: string }>('checkout', { customer, jobNumber: job.jobNumber, option });
-      window.location.href = url;
+      const res = await post<{ url?: string; client_secret?: string; publishable_key?: string }>('checkout', {
+        customer,
+        jobNumber: job.jobNumber,
+        option,
+      });
+      if (res.client_secret && res.publishable_key) {
+        setPayForm({ clientSecret: res.client_secret, publishableKey: res.publishable_key });
+        setBusy(false);
+      } else if (res.url) {
+        window.location.href = res.url;
+      } else {
+        throw new Error('Could not start the payment. Please call us.');
+      }
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
@@ -273,32 +368,51 @@ export default function PayPage() {
                 </p>
               ) : (
                 <>
-                  <fieldset className="mt-4 space-y-2">
-                    <legend className="mb-1 text-sm font-semibold">How much do you want to pay?</legend>
-                    {job.options.map((o) => (
-                      <label
-                        key={o.id}
-                        className={`flex cursor-pointer items-center justify-between gap-3 rounded-md border-2 p-3 ${
-                          option === o.id ? 'border-orange bg-orange/5' : 'border-charcoal/15'
-                        }`}
+                  {payForm ? (
+                    <div className="mt-4">
+                      <p className="text-sm text-charcoal/80">
+                        Paying <strong>{chosen ? usd(chosen.amount + fee) : ''}</strong> ({chosen?.label}). Enter your payment details below.
+                      </p>
+                      {!formReady && <p className="mt-3 text-sm text-charcoal/60">Loading secure payment form...</p>}
+                      <div id="checkout-form" className="mt-3" />
+                      <button
+                        type="button"
+                        onClick={() => setPayForm(null)}
+                        className="mt-3 text-sm font-semibold text-forest underline"
                       >
-                        <span className="flex items-center gap-2">
-                          <input type="radio" name="option" checked={option === o.id} onChange={() => setOption(o.id)} />
-                          {o.label}
-                        </span>
-                        <strong>{usd(o.amount)}</strong>
-                      </label>
-                    ))}
-                  </fieldset>
-                  {fee > 0 && chosen && (
-                    <p className="mt-3 text-sm text-charcoal/80">
-                      A {job.cardFeePercent}% card processing fee of {usd(fee)} is added, so the card charge is{' '}
-                      <strong>{usd(chosen.amount + fee)}</strong>. To avoid the fee, pay by cash or check.
-                    </p>
+                        Change amount
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <fieldset className="mt-4 space-y-2">
+                        <legend className="mb-1 text-sm font-semibold">How much do you want to pay?</legend>
+                        {job.options.map((o) => (
+                          <label
+                            key={o.id}
+                            className={`flex cursor-pointer items-center justify-between gap-3 rounded-md border-2 p-3 ${
+                              option === o.id ? 'border-orange bg-orange/5' : 'border-charcoal/15'
+                            }`}
+                          >
+                            <span className="flex items-center gap-2">
+                              <input type="radio" name="option" checked={option === o.id} onChange={() => setOption(o.id)} />
+                              {o.label}
+                            </span>
+                            <strong>{usd(o.amount)}</strong>
+                          </label>
+                        ))}
+                      </fieldset>
+                      {fee > 0 && chosen && (
+                        <p className="mt-3 text-sm text-charcoal/80">
+                          A {job.cardFeePercent}% card processing fee of {usd(fee)} is added, so the card charge is{' '}
+                          <strong>{usd(chosen.amount + fee)}</strong>. To avoid the fee, pay by cash or check.
+                        </p>
+                      )}
+                      <button type="button" onClick={pay} className="btn-primary mt-5 w-full text-lg" disabled={busy || !option}>
+                        <Lock className="h-5 w-5" /> {busy ? 'Opening secure checkout...' : 'Pay securely with Stripe'}
+                      </button>
+                    </>
                   )}
-                  <button type="button" onClick={pay} className="btn-primary mt-5 w-full text-lg" disabled={busy || !option}>
-                    <Lock className="h-5 w-5" /> {busy ? 'Opening secure checkout...' : 'Pay securely with Stripe'}
-                  </button>
                 </>
               )}
             </section>
