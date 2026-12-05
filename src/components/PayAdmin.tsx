@@ -94,6 +94,21 @@ export default function PayAdmin() {
     }
   }
 
+  async function emailInvoice(j: Job) {
+    const email = prompt(`Customer email for job ${j.jobNumber}. Stripe will email them an invoice with a Pay button.`);
+    if (!email) return;
+    const name = prompt('Customer name (shown on the invoice)', j.customerName || '') || '';
+    const option = j.paid > 0 ? 'balance' : confirm(`OK = invoice the ${j.depositPercent}% deposit. Cancel = invoice the full amount.`) ? 'deposit' : 'balance';
+    setMsg('Sending invoice...');
+    try {
+      const { invoice } = await api('?op=invoice', { method: 'POST', body: JSON.stringify({ jobNumber: j.jobNumber, email, name, option }) });
+      setMsg(`Invoice ${invoice.number} for ${usd(invoice.amount)} emailed to ${email}.`);
+      load();
+    } catch (err) {
+      setMsg((err as Error).message);
+    }
+  }
+
   async function remove(j: Job) {
     if (!confirm(`Delete job ${j.jobNumber}? Payments already made stay in Stripe.`)) return;
     await api(`?job=${encodeURIComponent(j.jobNumber)}`, { method: 'DELETE' });
@@ -195,6 +210,7 @@ export default function PayAdmin() {
                       <td className="p-2">
                         {j.title}
                         {j.customerName && <div className="text-xs text-charcoal/60">{j.customerName}</div>}
+                        {j.notes && <div className="text-xs text-charcoal/60">{j.notes}</div>}
                         {j.payments?.map((p) => (
                           <div key={p.sessionId} className="text-xs text-green-700">
                             {new Date(p.paidAt).toLocaleDateString()} {usd(p.amount)} {p.method} {p.name} {p.email}
@@ -206,6 +222,7 @@ export default function PayAdmin() {
                       <td className="p-2">{j.status}</td>
                       <td className="space-x-2 whitespace-nowrap p-2 text-xs">
                         <button className="underline" onClick={() => edit(j)}>Edit</button>
+                        <button className="underline" onClick={() => emailInvoice(j)}>Email invoice</button>
                         <button className="underline" onClick={() => markPaid(j)}>Mark paid</button>
                         <button className="underline" onClick={() => navigator.clipboard?.writeText(`https://www.rthllc.com/pay/?job=${j.jobNumber}`)}>
                           Copy pay link
