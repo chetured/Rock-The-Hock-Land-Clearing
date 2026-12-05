@@ -6,9 +6,13 @@
 //   GET    /api/jobs?op=new-number         -> {jobNumber}
 //   POST   /api/jobs   {job fields}        -> {job}   add or update a job
 //   POST   /api/jobs?op=mark-paid {jobNumber, amount, method, note} -> {job}  cash/check/Venmo
+//   POST   /api/jobs?op=invoice {jobNumber, option, name, email} -> {invoice}  Stripe emails an invoice
 //   DELETE /api/jobs?job=<JOB NUMBER>      -> {ok}
 import type { Config } from '@netlify/functions';
+import { cents, stripe } from '../lib/stripe.mts';
 import {
+  EMAIL_RE,
+  payOptions,
   getJob,
   json,
   listJobs,
@@ -53,6 +57,54 @@ export default async (req: Request) => {
 
   if (req.method !== 'POST') return json({ error: 'Not found' }, 404);
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+
+  if (op === 'invoice') {
+    if (!process.env.STRIPE_SECRET_KEY) return json({ error: 'Add STRIPE_SECRET_KEY in Netlify first.' }, 503);
+    const job = await getJob(str(b.jobNumber, 40));
+    if (!job) return json({ error: 'Job not found' }, 404);
+    const options = payOptions(job);
+    const option = options.find((o) => o.id === b.option) ?? options[0];
+    if (!option) return json({ error: 'Nothing is due on this job.' }, 400);
+    const email = str(b.email, 200).toLowerCase();
+    const name = str(b.name, 120) || job.customerName || '';
+    if (!EMAIL_RE.test(email)) return json({ error: "Enter the customer's email" }, 400);
+    const meta = {
+      job_number: job.jobNumber,
+      quote_number: job.quoteNumber,
+      option: option.id,
+      amount: option.amount.toFixed(2),
+    };
+    try {
+      // Reuse the Stripe customer with this email, or create one.
+      const found = await stripe(`customers?email=${encodeURIComponent(email)}&limit=1`, 'GET');
+      const customer = found.data?.[0] ?? (await stripe('customers', 'POST', { email, name }));
+      const invoice = await stripe('invoices', 'POST', {
+        customer: customer.id,
+        collection_method: 'send_invoice',
+        days_until_due: 7,
+        auto_advance: 'false',
+        description: `Rock The Hock job ${job.jobNumber} (quote ${job.quoteNumber}). You can also pay at www.rthllc.com/pay/?job=${job.jobNumber}`,
+        metadata: meta,
+      });
+      await stripe('invoiceitems', 'POST', {
+        customer: customer.id,
+        invoice: invoice.id,
+        amount: cents(option.amount),
+        currency: 'usd',
+        description: `${job.title} - ${option.label} (job ${job.jobNumber}, quote ${job.quoteNumber})`.slice(0, 500),
+        metadata: meta,
+      });
+      await stripe(`invoices/${invoice.id}/finalize`, 'POST', {}, `finalize-${invoice.id}`);
+      const sent = await stripe(`invoices/${invoice.id}/send`, 'POST', {}, `send-${invoice.id}`);
+      const note = `Invoice ${sent.number} for $${option.amount.toFixed(2)} emailed to ${email} on ${new Date().toISOString().slice(0, 10)}`;
+      job.notes = [job.notes, note].filter(Boolean).join(' | ').slice(0, 2000);
+      await saveJob(job);
+      return json({ invoice: { id: sent.id, number: sent.number, url: sent.hosted_invoice_url, amount: option.amount }, job });
+    } catch (err) {
+      console.error('Invoice failed', err);
+      return json({ error: (err as Error).message }, 502);
+    }
+  }
 
   if (op === 'mark-paid') {
     const job = await getJob(str(b.jobNumber, 40));

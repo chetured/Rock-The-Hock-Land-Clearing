@@ -24,6 +24,7 @@ import {
   str,
   type Customer,
 } from '../lib/jobs.mts';
+import { STATEMENT_SUFFIX, cents, stripe } from '../lib/stripe.mts';
 
 const MAX_LOOKUPS_PER_HOUR = 15;
 const SITE = 'https://www.rthllc.com';
@@ -62,31 +63,6 @@ async function rememberJob(c: Customer, jobNumber: string) {
   await s.setJSON(key, { ...rec, jobs: [...jobs], lastSeen: new Date().toISOString() });
 }
 
-// Stripe takes form-encoded bodies with bracketed keys.
-function form(obj: Record<string, unknown>, prefix = '', out = new URLSearchParams()): URLSearchParams {
-  for (const [k, v] of Object.entries(obj)) {
-    if (v === undefined || v === null) continue;
-    const key = prefix ? `${prefix}[${k}]` : k;
-    if (typeof v === 'object') form(v as Record<string, unknown>, key, out);
-    else out.append(key, String(v));
-  }
-  return out;
-}
-
-async function stripe(path: string, method: 'GET' | 'POST', body?: Record<string, unknown>) {
-  const key = process.env.STRIPE_SECRET_KEY;
-  if (!key) throw new Error('STRIPE_SECRET_KEY is not set');
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
-    method,
-    headers: { authorization: `Bearer ${key}`, 'content-type': 'application/x-www-form-urlencoded' },
-    body: body ? form(body) : undefined,
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(`Stripe ${res.status}: ${data?.error?.message ?? 'error'}`);
-  return data;
-}
-
-const cents = (dollars: number) => Math.round(dollars * 100);
 
 export default async (req: Request, context: Context) => {
   const url = new URL(req.url);
@@ -181,6 +157,7 @@ export default async (req: Request, context: Context) => {
         client_reference_id: job.jobNumber,
         metadata: meta,
         payment_intent_data: {
+          statement_descriptor_suffix: STATEMENT_SUFFIX,
           description: `Rock The Hock job ${job.jobNumber} (quote ${job.quoteNumber}) - ${option.label}`.slice(0, 1000),
           metadata: meta,
         },
