@@ -16,6 +16,8 @@ type Job = {
   notes?: string;
   created: string;
   payments: Payment[];
+  proposal?: { name: string; size: number; pages: number; uploaded: string; token: string };
+  signature?: { id: string; name: string; email: string; signedAt: string; ip: string; emailedOwner?: string; emailedSigner?: string; notion?: string };
 };
 type Customer = { name: string; email: string; phone: string; registered: string; lastSeen?: string; jobs?: string[] };
 
@@ -103,6 +105,67 @@ export default function PayAdmin() {
     try {
       const { invoice } = await api('?op=invoice', { method: 'POST', body: JSON.stringify({ jobNumber: j.jobNumber, email, name, option }) });
       setMsg(`Invoice ${invoice.number} for ${usd(invoice.amount)} emailed to ${email}.`);
+      load();
+    } catch (err) {
+      setMsg((err as Error).message);
+    }
+  }
+
+  const signLink = (j: Job) => `https://www.rthllc.com/sign/?t=${j.proposal?.token}`;
+
+  // Sends the proposal PDF in pieces of up to 4 MB (Netlify's request limit is 6 MB).
+  async function uploadProposal(j: Job, file: File) {
+    if (file.type && file.type !== 'application/pdf') return setMsg('Please choose a PDF file.');
+    setMsg(`Uploading ${file.name}...`);
+    try {
+      const { pieceSize } = await signApi('upload-start', { jobNumber: j.jobNumber, name: file.name, size: file.size });
+      const pieces = Math.ceil(file.size / pieceSize);
+      for (let n = 0; n < pieces; n++) {
+        setMsg(`Uploading ${file.name}: part ${n + 1} of ${pieces}...`);
+        const res = await fetch(`/api/sign?op=upload-piece&job=${encodeURIComponent(j.jobNumber)}&n=${n}`, {
+          method: 'PUT',
+          headers: { 'x-admin-key': key },
+          body: file.slice(n * pieceSize, (n + 1) * pieceSize),
+        });
+        if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Upload failed (${res.status})`);
+      }
+      const { link } = await signApi('upload-finish', { jobNumber: j.jobNumber });
+      navigator.clipboard?.writeText(link).catch(() => {});
+      setMsg(`Proposal ready to sign. Signing link (copied): ${link}`);
+      load();
+    } catch (err) {
+      setMsg((err as Error).message);
+    }
+  }
+
+  async function signApi(op: string, body: unknown) {
+    const res = await fetch(`/api/sign?op=${op}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-admin-key': key },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
+    return data;
+  }
+
+  async function downloadPdf(j: Job, which: 'proposal' | 'signed') {
+    setMsg('Getting the PDF...');
+    const res = await fetch(`/api/sign?op=admin-pdf&job=${encodeURIComponent(j.jobNumber)}&which=${which}`, { headers: { 'x-admin-key': key } });
+    if (!res.ok) return setMsg((await res.json().catch(() => ({}))).error || `Error ${res.status}`);
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = which === 'signed' ? `Signed-proposal-${j.quoteNumber || j.jobNumber}.pdf` : j.proposal?.name || 'proposal.pdf';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    setMsg('');
+  }
+
+  async function clearSignature(j: Job) {
+    if (!confirm(`Clear ${j.signature?.name}'s signature on job ${j.jobNumber} so a new version can be signed? The signed copy is kept on file.`)) return;
+    try {
+      await signApi('reset', { jobNumber: j.jobNumber });
       load();
     } catch (err) {
       setMsg((err as Error).message);
@@ -211,6 +274,35 @@ export default function PayAdmin() {
                         {j.title}
                         {j.customerName && <div className="text-xs text-charcoal/60">{j.customerName}</div>}
                         {j.notes && <div className="text-xs text-charcoal/60">{j.notes}</div>}
+                        <div className="mt-1 text-xs">
+                          {j.signature ? (
+                            <span className="font-semibold text-green-700">
+                              Signed by {j.signature.name} {new Date(j.signature.signedAt).toLocaleString()}{' '}
+                              <button className="underline" onClick={() => downloadPdf(j, 'signed')}>Download signed copy</button>{' '}
+                              <button className="font-normal text-charcoal/60 underline" onClick={() => clearSignature(j)}>Clear signature</button>
+                              <span className="block font-normal text-charcoal/60">
+                                Emailed you: {j.signature.emailedOwner || '-'} · customer: {j.signature.emailedSigner || '-'} · Notion: {j.signature.notion || '-'}
+                              </span>
+                            </span>
+                          ) : j.proposal ? (
+                            <span>
+                              Proposal ready to sign ({j.proposal.pages} pages){' '}
+                              <button className="font-semibold text-orange underline" onClick={() => navigator.clipboard?.writeText(signLink(j)).then(() => setMsg(`Copied: ${signLink(j)}`))}>
+                                Copy signing link
+                              </button>{' '}
+                              <button className="underline" onClick={() => downloadPdf(j, 'proposal')}>View PDF</button>{' '}
+                              <label className="cursor-pointer underline">
+                                Replace PDF
+                                <input type="file" accept="application/pdf" className="hidden" onChange={(e) => e.target.files?.[0] && uploadProposal(j, e.target.files[0])} />
+                              </label>
+                            </span>
+                          ) : (
+                            <label className="cursor-pointer font-semibold text-orange underline">
+                              Add proposal PDF for e-signing
+                              <input type="file" accept="application/pdf" className="hidden" onChange={(e) => e.target.files?.[0] && uploadProposal(j, e.target.files[0])} />
+                            </label>
+                          )}
+                        </div>
                         {j.payments?.map((p) => (
                           <div key={p.sessionId} className="text-xs text-green-700">
                             {new Date(p.paidAt).toLocaleDateString()} {usd(p.amount)} {p.method} {p.name} {p.email}

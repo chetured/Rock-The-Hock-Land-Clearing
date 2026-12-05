@@ -9,6 +9,7 @@
 //   img/<uuid>             a photo (reference photo, before or after)
 //
 // A ticket is opened by the crew with a private link: /ticket/?t=<token>.
+import { findNotionJobPage } from './sign.mts';
 import { getStore } from '@netlify/blobs';
 import { listJobs } from './jobs.mts';
 
@@ -398,6 +399,8 @@ async function syncNotion(t: Ticket): Promise<void> {
     Map: { url: links?.maps || null },
   };
   const headers = { authorization: `Bearer ${token}`, 'content-type': 'application/json', 'notion-version': '2022-06-28' };
+  // A signed proposal may already have made this job's row (see sign.mts): reuse it.
+  if (!t.notionPageId) t.notionPageId = (await findNotionJobPage(token, t.jobNumber)) ?? undefined;
   const res = t.notionPageId
     ? await fetch(`https://api.notion.com/v1/pages/${t.notionPageId}`, { method: 'PATCH', headers, body: JSON.stringify({ properties }) })
     : await fetch('https://api.notion.com/v1/pages', {

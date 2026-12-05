@@ -33,6 +33,9 @@ export type Job = {
   created: string;
   updated: string;
   payments: Payment[];
+  proposal?: import('./sign.mts').Proposal; // PDF uploaded for e-signing
+  signature?: import('./sign.mts').Signature; // the customer's e-signature, once signed
+  voidedSignatures?: import('./sign.mts').Signature[]; // earlier signatures cleared by the owner (files kept)
 };
 
 // The first job, loaded the first time the store is empty. No names or
@@ -132,6 +135,7 @@ export function publicJob(j: Job) {
     paid: j.paid,
     balance: balance(j),
     status: j.status,
+    signed: !!j.signature,
     options: payOptions(j),
     cardFeePercent: cardFeePercent(),
   };
