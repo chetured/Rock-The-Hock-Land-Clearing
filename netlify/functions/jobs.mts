@@ -141,6 +141,7 @@ export default async (req: Request) => {
   const now = new Date().toISOString();
   const status = (['open', 'paid', 'closed'] as const).find((s) => s === b.status) ?? prev?.status ?? 'open';
   const job: Job = {
+    ...(prev ?? {}),
     jobNumber,
     quoteNumber: str(b.quoteNumber, 60),
     title,

@@ -36,6 +36,14 @@ export type Job = {
   proposal?: import('./sign.mts').Proposal; // PDF uploaded for e-signing
   signature?: import('./sign.mts').Signature; // the customer's e-signature, once signed
   voidedSignatures?: import('./sign.mts').Signature[]; // earlier signatures cleared by the owner (files kept)
+  // Office (www.rthllc.com/office/): the whole lead -> quote -> paid flow on one record.
+  customer?: import('./office.mts').JobCustomer; // private contact details and job site
+  quote?: import('./office.mts').Quote; // the quote builder's inputs; total above is computed from it
+  leadId?: string; // the website estimate request this job came from
+  quoteEdited?: string; // quote changed after the proposal PDF was made
+  proposalSentAt?: string; // when the owner marked the signing link as sent
+  lost?: { at: string; reason: string }; // customer said no / not a fit
+  events?: { at: string; text: string }[]; // office timeline
 };
 
 // The first job, loaded the first time the store is empty. No names or

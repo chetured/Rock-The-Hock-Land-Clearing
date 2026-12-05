@@ -1,6 +1,7 @@
 // Owner page at /pay/admin/: add jobs customers can pay for, see payments and
 // who registered. Needs the PAY_ADMIN_KEY set in Netlify.
 import { useEffect, useState } from 'react';
+import AdminNav from '@/components/office/AdminNav';
 
 type Payment = { sessionId: string; amount: number; fee: number; paidAt: string; name: string; email: string; phone: string; method: string };
 type Job = {
@@ -199,8 +200,9 @@ export default function PayAdmin() {
   );
 
   return (
-    <div className="min-h-screen bg-cream px-4 py-8">
-      <div className="mx-auto max-w-5xl">
+    <div className="min-h-screen bg-cream">
+      <AdminNav here="pay" />
+      <div className="mx-auto max-w-5xl px-4 py-8">
         <h1 className="text-3xl text-forest">RTH job payments: admin</h1>
         {!authed ? (
           <form

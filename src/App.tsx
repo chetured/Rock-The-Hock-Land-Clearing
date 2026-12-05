@@ -16,6 +16,7 @@ import LandingPage from '@/components/LandingPage';
 import SignPage from '@/components/SignPage';
 import PayPage from '@/components/PayPage';
 import PayAdmin from '@/components/PayAdmin';
+import OfficeAdmin from '@/components/OfficeAdmin';
 import JobsAdmin from '@/components/JobsAdmin';
 import CrewTicket from '@/components/CrewTicket';
 import BeforeAfterPage from '@/components/BeforeAfterPage';
@@ -45,6 +46,7 @@ export default function App({ path = '/' }: { path?: string }) {
   }
 
   const clean = path.replace(/\/+$/, '');
+  if (clean === '/office') return <OfficeAdmin />;
   if (clean === '/pay/admin') return <PayAdmin />;
   if (clean === '/pay') return <PayPage />;
   if (clean === '/sign') return <SignPage />;

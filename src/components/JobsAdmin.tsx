@@ -247,6 +247,7 @@ export default function JobsAdmin() {
           <nav className="flex flex-wrap gap-2 text-sm font-semibold">
             <button className={tab === 'jobs' ? 'btn-primary !py-2' : 'btn-dark !py-2'} onClick={() => setTab('jobs')}>Jobs</button>
             <button className={tab === 'settings' ? 'btn-primary !py-2' : 'btn-dark !py-2'} onClick={() => setTab('settings')}>Crew and equipment</button>
+            <a className="btn-dark !py-2" href="/office/">Jobs board</a>
             <a className="btn-dark !py-2" href="/pay/admin/">Payments</a>
             <a className="btn-dark !py-2" href="/before-and-after/" target="_blank" rel="noreferrer">Website gallery</a>
             <button className="btn-dark !py-2" onClick={exportAll}>Download all (JSON)</button>

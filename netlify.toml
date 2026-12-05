@@ -40,6 +40,14 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# The office (jobs board, quotes, proposals): private, never cached or indexed.
+[[headers]]
+  for = "/office/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+
 # Jobs tracker and crew tickets: private, never cached or indexed.
 [[headers]]
   for = "/jobs/*"
