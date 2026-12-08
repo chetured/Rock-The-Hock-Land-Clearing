@@ -46,7 +46,19 @@ const byDrivewayFirst = (a: LandingPage, b: LandingPage) => {
 };
 export const SERVICE_PAGES: LandingPage[] = withPhotos([...SITE_SERVICES, ...CLEARING_SERVICES].sort(byDrivewayFirst));
 export const RENTAL_PAGES: LandingPage[] = withPhotos(RENTAL_LIST);
-export const LOCATION_PAGES: LandingPage[] = withPhotos(TOWN_PAGES);
+// Every town page answers "land clearing near me" for that town (Shay, 2026-12-08).
+const town = (p: LandingPage) => p.area.replace(/, OH$/, '');
+const withNearMe = (p: LandingPage): LandingPage => ({
+  ...p,
+  faqs: [
+    ...p.faqs,
+    {
+      q: `Is there land clearing near me in ${town(p)}?`,
+      a: `Yes. Rock The Hock does land clearing, forestry mulching, brush clearing and gravel driveway repair in and around ${town(p)}, from our base in Logan. We bring our own track loader, mulcher and dump truck. Call or text (614) 379-2170 or send photos through the estimate form for a free, written quote.`,
+    },
+  ],
+});
+export const LOCATION_PAGES: LandingPage[] = withPhotos(TOWN_PAGES).map(withNearMe);
 // Rental pages are hidden for now (Shay, 2026-11-25): kept in content but not built or linked.
 export const ALL_PAGES: LandingPage[] = [...SERVICE_PAGES, ...LOCATION_PAGES];
 

@@ -6,10 +6,10 @@ export const CLEARING_SERVICES: LandingPage[] = [
     kind: 'service',
     slug: 'land-clearing',
     navLabel: 'Land clearing',
-    service: 'Land Clearing',
-    area: 'Southeast Ohio',
+    service: 'Land Clearing Near Me',
+    area: 'Logan, OH & the Hocking Hills',
     description:
-      'Land clearing in southeast Ohio from a Logan-based crew: homesites, pasture, overgrown acreage and land clearing for construction. Free estimates. (614) 379-2170.',
+      'Land clearing near me in Logan, the Hocking Hills and southeast Ohio from a local crew: homesites, pasture, overgrown acreage. Free estimates. (614) 379-2170.',
     intro:
       "Rock The Hock clears land in Logan, the Hocking Hills and the counties around them. We own and run a Cat 289D3 compact track loader with a 72-inch forestry mulcher, a brush cutter, a power rake, a dump truck and a tilt trailer, so one local crew can take a piece of ground from overgrown to usable. The owner quotes the job and runs the machine, and every quote is written and itemized.",
     serviceType: 'Land clearing',
@@ -72,6 +72,10 @@ export const CLEARING_SERVICES: LandingPage[] = [
       },
     ],
     faqs: [
+      {
+        q: 'Who does land clearing near me in Logan, Ohio?',
+        a: 'Rock The Hock is based in Logan and clears land across Hocking County and the towns around it: the Hocking Hills, Rockbridge, Laurelville, Sugar Grove, Nelsonville, Lancaster, Athens and McArthur. The owner quotes the job and runs the machine. Call or text (614) 379-2170 or send photos through the estimate form.',
+      },
       { q: 'How much does land clearing cost per acre around Logan, Ohio?', a: PER_ACRE_MULCHING },
       { q: 'How big a tree can you clear?', a: TREE_SIZE },
       {
