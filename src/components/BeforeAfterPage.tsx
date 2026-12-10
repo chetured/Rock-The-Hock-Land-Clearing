@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import QuoteForm from '@/components/QuoteForm';
 import Gallery from '@/components/Gallery';
 import BeforeAfterGallery from '@/components/BeforeAfterGallery';
+import JobSpotlight from '@/components/JobSpotlight';
 import { BUSINESS } from '@/lib/constants';
 
 export default function BeforeAfterPage() {
@@ -30,6 +31,7 @@ export default function BeforeAfterPage() {
             </a>
           </div>
         </section>
+        <JobSpotlight bg="bg-white" />
         <BeforeAfterGallery filters heading="Finished jobs" eyebrow="Before & after" />
         <Gallery />
         <QuoteForm />
