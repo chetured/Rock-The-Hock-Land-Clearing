@@ -11,19 +11,24 @@ const BASE = '/jobs/vinton-driveway-drain/';
 type Step = { file: string; tag: string; caption: string };
 
 const STEPS: Step[] = [
-  { file: '01-before-washout', tag: 'Before', caption: 'Rain was washing the gravel off the drive and down into the pond.' },
-  { file: '02-before-runoff', tag: 'Before', caption: 'Runoff cutting a ditch along the edge of the drive.' },
-  { file: '04-trench', tag: 'Drainage', caption: 'Trench cut along the low edge of the drive.' },
-  { file: '05-pipe-in-trench', tag: 'Drainage', caption: 'Pipe set in the trench, tight to the gravel.' },
-  { file: '06-catch-basin', tag: 'Drainage', caption: 'Catch basin set at the low spot where the water collects.' },
-  { file: '07-pipe-to-pond', tag: 'Drainage', caption: '160 ft of pipe carries the water down to the pond.' },
-  { file: '08-gravel-recovered', tag: 'Grading', caption: 'Washed-out gravel pulled back out of the pond and reused on the drive.' },
-  { file: '09-back-drag', tag: 'Grading', caption: 'Back-dragging with the bucket to cut down ruts and rebuild the crown.' },
-  { file: '10-power-rake', tag: 'Grading', caption: 'Harley power rake grades and dresses the surface.' },
-  { file: '11-grate-flush', tag: 'Finish', caption: 'Green grate set flush with the drive so you can drive right over it.' },
-  { file: '12-after-pond', tag: 'After', caption: 'Graded and crowned all the way down to the pond.' },
-  { file: '13-after-drive', tag: 'After', caption: 'Smooth, firm gravel drive up through the woods.' },
+  { file: '01-before-ruts', tag: 'Before', caption: 'Severe rutting worn into the gravel.' },
+  { file: '02-before-runoff', tag: 'Before', caption: 'Runoff cutting a channel along the drive.' },
+  { file: '03-culvert-laid-out', tag: 'Culvert', caption: 'Culvert pipe laid out along the drive.' },
+  { file: '04-trench', tag: 'Culvert', caption: 'Trench dug along the edge of the drive.' },
+  { file: '05-culvert-in-trench', tag: 'Culvert', caption: '4-inch culvert pipe set in the trench.' },
+  { file: '06-culvert-to-pond', tag: 'Culvert', caption: '160 ft of pipe run down to the pond.' },
+  { file: '07-square-catch-basin', tag: 'Catch basin', caption: 'Square green catch basin installed.' },
+  { file: '08-round-catch-basin', tag: 'Catch basin', caption: 'Round green catch basin installed.' },
+  { file: '09-backfill-grade', tag: 'Grading', caption: 'Trench backfilled and the drive graded.' },
+  { file: '10-potholes-backdrag', tag: 'Potholes', caption: 'Potholes filled with gravel and back-dragged with the bucket.' },
+  { file: '11-harley-rake', tag: 'Harley rake', caption: 'Harley rake grades and dresses the surface.' },
+  { file: '12-after-pond', tag: 'After', caption: 'Smooth, graded drive all the way down to the pond.' },
 ];
+
+const HERO = {
+  before: { file: '00-before-main', caption: 'Ruts and washouts on the drive down to the pond.' },
+  after: { file: '00-after-main', caption: 'Graded and finished with the Harley rake.' },
+};
 
 const TAG_STYLE: Record<string, string> = {
   Before: 'bg-charcoal/85 text-white',
@@ -34,19 +39,18 @@ const src = (file: string) => `${BASE}${file}.jpg`;
 
 export default function JobSpotlight({ bg = 'bg-white' }: { bg?: string }) {
   const [open, setOpen] = useState<number | null>(null);
-  const before = STEPS[0];
-  const after = STEPS[STEPS.length - 1];
+  const { before, after } = HERO;
 
   return (
     <section id="job-spotlight" className={`section-pad ${bg}`}>
       <div className="container-tight">
         <div className="text-center">
           <span className="eyebrow">Job spotlight · Vinton County, OH · December 2026</span>
-          <h2 className="text-3xl sm:text-4xl">Washed-out driveway: drain, regrade and finish in one day</h2>
+          <h2 className="text-3xl sm:text-4xl">Rutted, washed-out driveway: culvert, catch basins and regrade in one day</h2>
           <p className="mx-auto mt-3 max-w-2xl text-charcoal/75">
-            Every hard rain was carrying this gravel drive into the pond. We set a catch basin with a green grate, ran 160 ft of 4-inch
-            pipe to the pond, pulled the lost gravel back out and reused it, back-dragged the ruts with the bucket, and finished it with
-            a power rake.
+            Severe ruts and water damage on a gravel drive down to a pond. We ran 160 ft of 4-inch culvert pipe to the pond with a square
+            and a round green catch basin, backfilled and graded, filled the potholes with gravel and back-dragged them with the bucket,
+            and finished it with a Harley rake.
           </p>
         </div>
 
