@@ -30,6 +30,11 @@ const HERO = {
   after: { file: '00-after-main', caption: 'Graded and finished with the Harley rake.' },
 };
 
+const REELS = [
+  { file: 'reel-1', title: 'The whole job in 36 seconds', caption: 'Ruts to culvert, catch basins, potholes and Harley rake finish.' },
+  { file: 'reel-2', title: 'Harley rake finish', caption: 'Back-drag, then the Harley rake grades and dresses the gravel.' },
+];
+
 const TAG_STYLE: Record<string, string> = {
   Before: 'bg-charcoal/85 text-white',
   After: 'bg-orange text-white',
@@ -66,6 +71,26 @@ export default function JobSpotlight({ bg = 'bg-white' }: { bg?: string }) {
                 </span>
               </div>
               <figcaption className="p-3 text-xs text-charcoal/80 sm:text-sm">{s.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <h3 className="mt-12 text-center text-2xl text-forest">Watch the job</h3>
+        <div className="mx-auto mt-6 grid max-w-3xl grid-cols-2 gap-3 sm:gap-6">
+          {REELS.map((r) => (
+            <figure key={r.file} className="overflow-hidden rounded-2xl border-2 border-forest/10 bg-charcoal shadow-sm">
+              <video
+                src={`${BASE}${r.file}.mp4`}
+                poster={`${BASE}${r.file}-poster.jpg`}
+                controls
+                playsInline
+                preload="none"
+                className="aspect-[9/16] w-full bg-charcoal object-cover"
+                aria-label={r.title}
+              />
+              <figcaption className="bg-white p-3 text-xs text-charcoal/80 sm:text-sm">
+                <b className="text-forest">{r.title}</b> · {r.caption}
+              </figcaption>
             </figure>
           ))}
         </div>
