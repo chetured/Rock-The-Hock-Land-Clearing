@@ -20,6 +20,7 @@ import JobsAdmin from '@/components/JobsAdmin';
 import CrewTicket from '@/components/CrewTicket';
 import BeforeAfterPage from '@/components/BeforeAfterPage';
 import BeforeAfterGallery from '@/components/BeforeAfterGallery';
+import JobSpotlight from '@/components/JobSpotlight';
 import { findPage } from '@/lib/pages';
 
 export default function App({ path = '/' }: { path?: string }) {
@@ -70,7 +71,8 @@ export default function App({ path = '/' }: { path?: string }) {
         <Services />
         <Equipment />
         <Hauling />
-        <BeforeAfterGallery hideEmpty limit={3} showAllLink bg="bg-white" />
+        <JobSpotlight />
+        <BeforeAfterGallery hideEmpty limit={3} showAllLink bg="bg-cream" />
         <Gallery />
         <WhyChooseUs />
         <ServiceArea />
