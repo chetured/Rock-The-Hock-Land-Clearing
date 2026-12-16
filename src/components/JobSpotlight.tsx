@@ -123,7 +123,7 @@ export default function JobSpotlight({ bg = 'bg-white' }: { bg?: string }) {
             Get a driveway estimate
           </a>
           <a href={`sms:${BUSINESS.phoneRaw}`} className="btn-dark">
-            Text us photos: {BUSINESS.phone}
+            Text photos of your job: {BUSINESS.phone}
           </a>
         </div>
       </div>

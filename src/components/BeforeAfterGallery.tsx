@@ -126,7 +126,7 @@ export default function BeforeAfterGallery({
         ) : (
           <p className="mx-auto mt-10 max-w-xl rounded-xl bg-white p-6 text-center text-charcoal/80">
             Our crew photographs every job before and after. The first sets are being added now. In the meantime, see our recent work below or text us
-            photos of your driveway for a free estimate.
+            photos of your job for a free estimate.
           </p>
         )}
         {showAllLink && mine.length > 0 && (
