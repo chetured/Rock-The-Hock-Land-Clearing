@@ -27,7 +27,7 @@ export default function BeforeAfterPage() {
               Get an estimate now
             </a>
             <a href={`sms:${BUSINESS.phoneRaw}`} className="btn-secondary w-full text-lg sm:w-auto">
-              Text photos of your driveway
+              Text photos of your job
             </a>
           </div>
         </section>
